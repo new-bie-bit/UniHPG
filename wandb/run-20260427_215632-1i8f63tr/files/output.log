@@ -1,0 +1,28 @@
+2026-04-27 21:56:34,846 INFO     #entity: 350393, #relation: 9
+2026-04-27 21:56:46,029 INFO     BCE Triples (Protein-GO): 3694262
+2026-04-27 21:56:46,030 INFO     Reg Triples (PPI/Ontology): 3086590
+2026-04-27 21:56:46,768 INFO     Loaded GO hierarchy assets: child_parent_pairs=377362, go_entities=31253, namespaces=3
+Found entity embedding file: /home/dataset-local/data_local/wengchuangchuang/LLaGO_EMNLP/data/ProteinGO_Real/entity_text_embeddings_swissprot_exp.npy
+2026-04-27 21:56:48,910 INFO     Loaded struct embeddings: /home/dataset-local/data_local/wengchuangchuang/LLaGO_EMNLP/data/ProteinGO_Real/entity_struct_embeddings.npy (mask_true=79141)
+2026-04-27 21:57:20,085 INFO     开始训练 BCE...
+2026-04-27 21:57:21,529 INFO     Step 0: {'loss': 0.7788539528846741, 'loss_bce': 0.7015957236289978, 'loss_reg': 0.7725825309753418, 'loss_hier': 0.0, 'loss_hard_neg': 0.0}
+2026-04-27 21:57:42,313 INFO     Step 100: {'loss': 0.7792880022525788, 'loss_bce': 0.7021667325496673, 'loss_reg': 0.7712127035856247, 'loss_hier': 0.0, 'loss_hard_neg': 0.0}
+2026-04-27 21:58:03,300 INFO     Step 200: {'loss': 0.7785787832736969, 'loss_bce': 0.7019714444875718, 'loss_reg': 0.766073402762413, 'loss_hier': 0.0, 'loss_hard_neg': 0.0}
+2026-04-27 21:58:23,494 INFO     Step 300: {'loss': 0.7777485376596451, 'loss_bce': 0.7017278808355332, 'loss_reg': 0.7602065765857696, 'loss_hier': 0.0, 'loss_hard_neg': 0.0}
+2026-04-27 21:58:44,848 INFO     Step 400: {'loss': 0.7768553811311721, 'loss_bce': 0.7013926541805268, 'loss_reg': 0.7546272844076156, 'loss_hier': 0.0, 'loss_hard_neg': 0.0}
+2026-04-27 21:59:05,910 INFO     Step 500: {'loss': 0.7759867757558823, 'loss_bce': 0.701110247373581, 'loss_reg': 0.7487652671337127, 'loss_hier': 0.0, 'loss_hard_neg': 0.0}
+2026-04-27 21:59:26,318 INFO     Step 600: {'loss': 0.7750357502698898, 'loss_bce': 0.7006963300704956, 'loss_reg': 0.7433942115306854, 'loss_hier': 0.0, 'loss_hard_neg': 0.0}
+2026-04-27 21:59:47,801 INFO     Step 700: {'loss': 0.7742397803068161, 'loss_bce': 0.7003411388397217, 'loss_reg': 0.738986439704895, 'loss_hier': 0.0, 'loss_hard_neg': 0.0}
+2026-04-27 22:00:09,499 INFO     Step 800: {'loss': 0.7732703071832657, 'loss_bce': 0.6998392772674561, 'loss_reg': 0.7343102926015854, 'loss_hier': 0.0, 'loss_hard_neg': 0.0}
+2026-04-27 22:00:29,910 INFO     Step 900: {'loss': 0.7722874402999877, 'loss_bce': 0.6992173194885254, 'loss_reg': 0.7307012188434601, 'loss_hier': 0.0, 'loss_hard_neg': 0.0}
+2026-04-27 22:27:57,979 INFO     Validation Step 999: {'valid_fmax_micro': 0.06585616809271093, 'valid_auprc_micro': 0.01750401309914916, 'valid_best_threshold': 0.5028296113014221, 'valid_bp_fmax': 0.054073555172265905, 'valid_bp_auprc': 0.013217018312108506, 'valid_mf_fmax': 0.05081637569506241, 'valid_mf_auprc': 0.011221049993734218, 'valid_cc_fmax': 0.09531912515629692, 'valid_cc_auprc': 0.033000822363649186}
+2026-04-27 22:27:58,198 INFO     Step 1000: {'loss': 0.7712333691120148, 'loss_bce': 0.698586493730545, 'loss_reg': 0.726468750834465, 'loss_hier': 0.0, 'loss_hard_neg': 0.0}
+2026-04-27 22:28:20,091 INFO     Step 1100: {'loss': 0.7702041232585907, 'loss_bce': 0.6978446006774902, 'loss_reg': 0.7235952454805374, 'loss_hier': 0.0, 'loss_hard_neg': 0.0}
+2026-04-27 22:28:39,983 INFO     Step 1200: {'loss': 0.7689039754867554, 'loss_bce': 0.6968256545066833, 'loss_reg': 0.7207832252979278, 'loss_hier': 0.0, 'loss_hard_neg': 0.0}
+2026-04-27 22:29:01,536 INFO     Step 1300: {'loss': 0.7676390796899796, 'loss_bce': 0.6957839924097061, 'loss_reg': 0.7185508590936661, 'loss_hier': 0.0, 'loss_hard_neg': 0.0}
+2026-04-27 22:29:22,875 INFO     Step 1400: {'loss': 0.7663426780700684, 'loss_bce': 0.6947181969881058, 'loss_reg': 0.7162447851896286, 'loss_hier': 0.0, 'loss_hard_neg': 0.0}
+2026-04-27 22:29:43,031 INFO     Step 1500: {'loss': 0.7643067961931229, 'loss_bce': 0.6928775078058242, 'loss_reg': 0.7142928874492646, 'loss_hier': 0.0, 'loss_hard_neg': 0.0}
+2026-04-27 22:30:04,989 INFO     Step 1600: {'loss': 0.762599111199379, 'loss_bce': 0.6913295704126358, 'loss_reg': 0.7126954025030137, 'loss_hier': 0.0, 'loss_hard_neg': 0.0}
+2026-04-27 22:30:24,799 INFO     Step 1700: {'loss': 0.760626489520073, 'loss_bce': 0.68945805311203, 'loss_reg': 0.7116843754053116, 'loss_hier': 0.0, 'loss_hard_neg': 0.0}
+2026-04-27 22:30:46,765 INFO     Step 1800: {'loss': 0.7576128202676773, 'loss_bce': 0.686546059846878, 'loss_reg': 0.7106675916910171, 'loss_hier': 0.0, 'loss_hard_neg': 0.0}
+2026-04-27 22:31:08,693 INFO     Step 1900: {'loss': 0.7548148262500763, 'loss_bce': 0.6838398224115372, 'loss_reg': 0.709750030040741, 'loss_hier': 0.0, 'loss_hard_neg': 0.0}
