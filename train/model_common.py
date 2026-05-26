@@ -12,7 +12,7 @@ except ModuleNotFoundError:
 from tqdm import tqdm
 from torch.utils.data import DataLoader
 
-class LLaDR(nn.Module):
+class UniHPG(nn.Module):
     def __init__(self, base_model, nentity, nrelation, hidden_dim, gamma, 
                  double_entity_embedding, double_relation_embedding, triple_relation_embedding=False,
                  entity_text_embeddings=None,
@@ -21,7 +21,7 @@ class LLaDR(nn.Module):
                  rho=0.4, zeta_2=0.3, zeta_3=0.5, distance_metric='cosine', 
                  text_dist_constraint="true", hake_p=0.5, hake_m=0.5, kwargs={}):
         """
-        初始化 LLaDR 模型。
+        初始化 UniHPG 模型。
         
         参数：
         - base_model: 基础模型（如 'TransE'、'DistMult'、'ComplEx' 等）
@@ -38,7 +38,7 @@ class LLaDR(nn.Module):
         - text_dist_constraint: 是否使用文本距离约束
         """
         
-        super(LLaDR, self).__init__()
+        super(UniHPG, self).__init__()
         
         # Step 1: 设置模型的基本参数
         self.model_name = base_model
@@ -279,15 +279,25 @@ class LLaDR(nn.Module):
         rel = model.relation_embedding[args.relation_id]
 
         head_vec = entity_emb.index_select(0, heads)
+        head_vec_fused = head_vec
+        head_text = None
         p_text_only = float(getattr(args, "head_text_only_dropout", 0.0))
         if p_text_only > 0:
+            head_text = model.entity_text_embeddings_buffer.index_select(0, heads)
             if p_text_only >= 1.0:
-                head_vec = model.entity_text_embeddings_buffer.index_select(0, heads)
+                head_vec = head_text
             else:
                 mask = torch.rand(head_vec.size(0), device=device) < p_text_only
                 if mask.any():
-                    head_text = model.entity_text_embeddings_buffer.index_select(0, heads)
                     head_vec = torch.where(mask.unsqueeze(1), head_text, head_vec)
+        lambda_align = float(getattr(args, "lambda_head_text_align", 0.0))
+        loss_head_text_align = head_vec.new_zeros(())
+        if lambda_align > 0.0:
+            if head_text is None:
+                head_text = model.entity_text_embeddings_buffer.index_select(0, heads)
+            fused_n = F.normalize(head_vec_fused, p=2, dim=1)
+            text_n = F.normalize(head_text, p=2, dim=1)
+            loss_head_text_align = (1.0 - (fused_n * text_n).sum(dim=1)).mean()
         pos_weight = torch.tensor(float(args.pos_weight), device=device, dtype=head_vec.dtype)
         bce_loss_fn = nn.BCEWithLogitsLoss(pos_weight=pos_weight, reduction="sum")
 
@@ -314,9 +324,10 @@ class LLaDR(nn.Module):
             if getattr(args, "hard_neg_mode", "global") == "namespace":
                 namespace_mask = getattr(args, "go_namespace_overlap_mask", None)
                 if namespace_mask is not None:
-                    pos_ns = (labels > 0) @ namespace_mask.to(device).float()
+                    namespace_mask = namespace_mask.to(device).float()
+                    pos_ns = (labels > 0).float() @ namespace_mask.transpose(0, 1)
                     allowed_ns = pos_ns > 0
-                    neg_mask = neg_mask & (allowed_ns @ namespace_mask.to(device).transpose(0, 1).float() > 0)
+                    neg_mask = neg_mask & (allowed_ns.float() @ namespace_mask > 0)
 
             neg_mask = neg_mask & (~labels.bool())
             masked_logits = logits.masked_fill(~neg_mask, float("-inf"))
@@ -358,6 +369,7 @@ class LLaDR(nn.Module):
             + float(args.lambda_reg) * reg_loss
             + lambda_hier * loss_hier
             + lambda_hard_neg * loss_hard_neg
+            + lambda_align * loss_head_text_align
         )
 
         if float(getattr(args, "regularization", 0.0)) > 0:
@@ -374,6 +386,7 @@ class LLaDR(nn.Module):
             "loss_reg": reg_loss.detach().item(),
             "loss_hier": loss_hier.detach().item(),
             "loss_hard_neg": loss_hard_neg.detach().item(),
+            "loss_head_text_align": loss_head_text_align.detach().item(),
         }
 
     @staticmethod

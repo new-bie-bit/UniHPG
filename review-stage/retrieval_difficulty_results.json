@@ -1,0 +1,123 @@
+{
+  "strata": {
+    "Hard (<30%)": {
+      "lo": 0.0,
+      "hi": 0.3
+    },
+    "Medium (30-60%)": {
+      "lo": 0.3,
+      "hi": 0.6
+    },
+    "Easy (>60%)": {
+      "lo": 0.6,
+      "hi": 1.01
+    }
+  },
+  "per_stratum_results": {
+    "BP": {
+      "Hard (<30%)": {
+        "n_proteins": 119,
+        "n_labels": 4243,
+        "mmseqs_fmax": 0.3573,
+        "mmseqs_auprc": 0.3592,
+        "unihpg_fmax": 0.3973,
+        "unihpg_auprc": 0.2445,
+        "delta_fmax": 0.04
+      },
+      "Medium (30-60%)": {
+        "n_proteins": 481,
+        "n_labels": 17034,
+        "mmseqs_fmax": 0.3806,
+        "mmseqs_auprc": 0.3813,
+        "unihpg_fmax": 0.4342,
+        "unihpg_auprc": 0.2559,
+        "delta_fmax": 0.0536
+      },
+      "Easy (>60%)": {
+        "n_proteins": 907,
+        "n_labels": 33597,
+        "mmseqs_fmax": 0.6501,
+        "mmseqs_auprc": 0.6515,
+        "unihpg_fmax": 0.5748,
+        "unihpg_auprc": 0.4164,
+        "delta_fmax": -0.0753
+      },
+      "Overall": {
+        "n_proteins": 1800,
+        "mmseqs_fmax": 0.5001,
+        "unihpg_fmax": 0.4687,
+        "delta_fmax": -0.0314
+      }
+    },
+    "MF": {
+      "Hard (<30%)": {
+        "n_proteins": 90,
+        "n_labels": 786,
+        "mmseqs_fmax": 0.5148,
+        "mmseqs_auprc": 0.5151,
+        "unihpg_fmax": 0.5742,
+        "unihpg_auprc": 0.4428,
+        "delta_fmax": 0.0595
+      },
+      "Medium (30-60%)": {
+        "n_proteins": 375,
+        "n_labels": 3843,
+        "mmseqs_fmax": 0.5623,
+        "mmseqs_auprc": 0.5738,
+        "unihpg_fmax": 0.6407,
+        "unihpg_auprc": 0.4705,
+        "delta_fmax": 0.0783
+      },
+      "Easy (>60%)": {
+        "n_proteins": 659,
+        "n_labels": 6774,
+        "mmseqs_fmax": 0.7425,
+        "mmseqs_auprc": 0.7527,
+        "unihpg_fmax": 0.7165,
+        "unihpg_auprc": 0.5794,
+        "delta_fmax": -0.026
+      },
+      "Overall": {
+        "n_proteins": 1275,
+        "mmseqs_fmax": 0.6255,
+        "unihpg_fmax": 0.6385,
+        "delta_fmax": 0.0129
+      }
+    },
+    "CC": {
+      "Hard (<30%)": {
+        "n_proteins": 88,
+        "n_labels": 1360,
+        "mmseqs_fmax": 0.4846,
+        "mmseqs_auprc": 0.4901,
+        "unihpg_fmax": 0.524,
+        "unihpg_auprc": 0.3985,
+        "delta_fmax": 0.0394
+      },
+      "Medium (30-60%)": {
+        "n_proteins": 333,
+        "n_labels": 4357,
+        "mmseqs_fmax": 0.4997,
+        "mmseqs_auprc": 0.5009,
+        "unihpg_fmax": 0.5853,
+        "unihpg_auprc": 0.4483,
+        "delta_fmax": 0.0856
+      },
+      "Easy (>60%)": {
+        "n_proteins": 826,
+        "n_labels": 11135,
+        "mmseqs_fmax": 0.7731,
+        "mmseqs_auprc": 0.7772,
+        "unihpg_fmax": 0.738,
+        "unihpg_auprc": 0.6354,
+        "delta_fmax": -0.0351
+      },
+      "Overall": {
+        "n_proteins": 1479,
+        "mmseqs_fmax": 0.6242,
+        "unihpg_fmax": 0.6222,
+        "delta_fmax": -0.002
+      }
+    }
+  }
+}

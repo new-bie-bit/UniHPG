@@ -1,0 +1,48 @@
+{
+  "convertalis_cmd": [
+    "mmseqs",
+    "convertalis",
+    "/home/dataset-local/data_local/wengchuangchuang/LLaGO_EMNLP/mmseqs/cache/run_6ed721273843552e/queryDB",
+    "/home/dataset-local/data_local/wengchuangchuang/LLaGO_EMNLP/mmseqs/db/target_train_data.fasta_d49ec7eba7723cb6/targetDB",
+    "/home/dataset-local/data_local/wengchuangchuang/LLaGO_EMNLP/mmseqs/cache/run_6ed721273843552e/resultDB",
+    "/home/dataset-local/data_local/wengchuangchuang/LLaGO_EMNLP/mmseqs/tmp/mmseqs_hits_ind_test_cellular_component.tsv",
+    "--format-output",
+    "query,target,bits,evalue,fident",
+    "-v",
+    "0"
+  ],
+  "createdb_query_cmd": [
+    "mmseqs",
+    "createdb",
+    "/home/dataset-local/data_local/wengchuangchuang/LLaGO_EMNLP/mmseqs/tmp/mmseqs_queries_ind_test_cellular_component.fasta",
+    "/home/dataset-local/data_local/wengchuangchuang/LLaGO_EMNLP/mmseqs/cache/run_6ed721273843552e/queryDB",
+    "-v",
+    "0"
+  ],
+  "key": {
+    "format_output": "query,target,bits,evalue,fident",
+    "params": {},
+    "query_sha256_16": "0fa9e2cbee11ed7a",
+    "target_sha256_16": "d49ec7eba7723cb6",
+    "threads": 8
+  },
+  "out_tsv": "/home/dataset-local/data_local/wengchuangchuang/LLaGO_EMNLP/mmseqs/tmp/mmseqs_hits_ind_test_cellular_component.tsv",
+  "query_fasta": "/home/dataset-local/data_local/wengchuangchuang/LLaGO_EMNLP/mmseqs/tmp/mmseqs_queries_ind_test_cellular_component.fasta",
+  "search_cmd": [
+    "mmseqs",
+    "search",
+    "/home/dataset-local/data_local/wengchuangchuang/LLaGO_EMNLP/mmseqs/cache/run_6ed721273843552e/queryDB",
+    "/home/dataset-local/data_local/wengchuangchuang/LLaGO_EMNLP/mmseqs/db/target_train_data.fasta_d49ec7eba7723cb6/targetDB",
+    "/home/dataset-local/data_local/wengchuangchuang/LLaGO_EMNLP/mmseqs/cache/run_6ed721273843552e/resultDB",
+    "/home/dataset-local/data_local/wengchuangchuang/LLaGO_EMNLP/mmseqs/cache/run_6ed721273843552e/tmp",
+    "--threads",
+    "8",
+    "-v",
+    "0"
+  ],
+  "target_db": {
+    "db_prefix": "/home/dataset-local/data_local/wengchuangchuang/LLaGO_EMNLP/mmseqs/db/target_train_data.fasta_d49ec7eba7723cb6/targetDB",
+    "fasta_path": "data/origin/train_data.fasta",
+    "fasta_sha256": "d49ec7eba7723cb62146c1c683fbb745e442371f197f4266aa359638c2fa3381"
+  }
+}

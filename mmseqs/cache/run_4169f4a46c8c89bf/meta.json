@@ -1,0 +1,55 @@
+{
+  "convertalis_cmd": [
+    "/home/dataset-local/data_local/wengchuangchuang/LLaGO_MMseq2/mmseqs/mmseqs/bin/mmseqs",
+    "convertalis",
+    "/home/dataset-local/data_local/wengchuangchuang/LLaGO_MMseq2/mmseqs/cache/run_4169f4a46c8c89bf/queryDB",
+    "/home/dataset-local/data_local/wengchuangchuang/LLaGO_MMseq2/mmseqs/db/target_train_plus_test_data.fasta_c18e0297e5b418b9/targetDB",
+    "/home/dataset-local/data_local/wengchuangchuang/LLaGO_MMseq2/mmseqs/cache/run_4169f4a46c8c89bf/resultDB",
+    "/home/dataset-local/data_local/wengchuangchuang/LLaGO_MMseq2/mmseqs/cache/run_4169f4a46c8c89bf/hits.tsv",
+    "--format-output",
+    "query,target,bits,evalue,fident",
+    "-v",
+    "0"
+  ],
+  "createdb_query_cmd": [
+    "/home/dataset-local/data_local/wengchuangchuang/LLaGO_MMseq2/mmseqs/mmseqs/bin/mmseqs",
+    "createdb",
+    "/home/dataset-local/data_local/wengchuangchuang/LLaGO_MMseq2/mmseqs/tmp/mmseqs_queries_ind_test_biological_process.fasta",
+    "/home/dataset-local/data_local/wengchuangchuang/LLaGO_MMseq2/mmseqs/cache/run_4169f4a46c8c89bf/queryDB",
+    "-v",
+    "0"
+  ],
+  "key": {
+    "format_output": "query,target,bits,evalue,fident",
+    "params": {
+      "-e": 0.001,
+      "-s": 9.5
+    },
+    "query_sha256_16": "ecac2ba02eddfce8",
+    "target_sha256_16": "c18e0297e5b418b9",
+    "threads": 8
+  },
+  "out_tsv": "/home/dataset-local/data_local/wengchuangchuang/LLaGO_MMseq2/mmseqs/cache/run_4169f4a46c8c89bf/hits.tsv",
+  "query_fasta": "/home/dataset-local/data_local/wengchuangchuang/LLaGO_MMseq2/mmseqs/tmp/mmseqs_queries_ind_test_biological_process.fasta",
+  "search_cmd": [
+    "/home/dataset-local/data_local/wengchuangchuang/LLaGO_MMseq2/mmseqs/mmseqs/bin/mmseqs",
+    "search",
+    "/home/dataset-local/data_local/wengchuangchuang/LLaGO_MMseq2/mmseqs/cache/run_4169f4a46c8c89bf/queryDB",
+    "/home/dataset-local/data_local/wengchuangchuang/LLaGO_MMseq2/mmseqs/db/target_train_plus_test_data.fasta_c18e0297e5b418b9/targetDB",
+    "/home/dataset-local/data_local/wengchuangchuang/LLaGO_MMseq2/mmseqs/cache/run_4169f4a46c8c89bf/resultDB",
+    "/home/dataset-local/data_local/wengchuangchuang/LLaGO_MMseq2/mmseqs/cache/run_4169f4a46c8c89bf/tmp",
+    "--threads",
+    "8",
+    "-s",
+    "9.5",
+    "-e",
+    "0.001",
+    "-v",
+    "0"
+  ],
+  "target_db": {
+    "db_prefix": "/home/dataset-local/data_local/wengchuangchuang/LLaGO_MMseq2/mmseqs/db/target_train_plus_test_data.fasta_c18e0297e5b418b9/targetDB",
+    "fasta_path": "/home/dataset-local/data_local/wengchuangchuang/LLaGO_MMseq2/mmseqs/tmp/train_plus_test_data.fasta",
+    "fasta_sha256": "c18e0297e5b418b9b6c4df7a18df49b80181534ba03813ed8fe22c79fa435277"
+  }
+}

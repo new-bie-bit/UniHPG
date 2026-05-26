@@ -42,7 +42,7 @@ def read_entity_initial_embedding(args):
         torch.Tensor：实体的初始嵌入
     """
     # 获取数据路径的父目录
-    parent_dir = os.path.dirname(args.data_path.rstrip('/'))  # /data0/wengcchuang/LLaDR/data
+    parent_dir = os.path.dirname(args.data_path.rstrip('/'))  # /data0/wengcchuang/UniHPG/data
     npy_dir = os.path.join(parent_dir, 'npy')
     
     # 根据模型名称等构造可能的文件路径

@@ -1,0 +1,23 @@
+2026-04-29 11:49:18,392 INFO     #entity: 350393, #relation: 9
+2026-04-29 11:49:22,253 INFO     BCE Triples (Protein-GO): 3687024
+2026-04-29 11:49:22,254 INFO     Reg Triples (PPI/Ontology): 87251
+2026-04-29 11:49:22,874 INFO     Loaded GO hierarchy assets: child_parent_pairs=377362, go_entities=31253, namespaces=3
+Found entity embedding file: /home/dataset-local/data_local/wengchuangchuang/LLaGO_EMNLP/data/ProteinGO_Real/entity_text_embeddings_swissprot_exp.npy
+2026-04-29 11:49:24,965 INFO     Loaded struct embeddings: /home/dataset-local/data_local/wengchuangchuang/LLaGO_EMNLP/data/ProteinGO_Real/entity_struct_embeddings.npy (mask_true=79141)
+2026-04-29 11:49:33,230 INFO     开始训练 BCE...
+Traceback (most recent call last):
+  File "/home/dataset-local/data_local/wengchuangchuang/LLaGO_EMNLP/train/train_bce.py", line 546, in <module>
+    main(args)
+  File "/home/dataset-local/data_local/wengchuangchuang/LLaGO_EMNLP/train/train_bce.py", line 497, in main
+    log = model.module.train_step_bce(model.module, optimizer, batch_bce, batch_reg, args)
+  File "/home/dataset-local/data_local/wengchuangchuang/LLaGO_EMNLP/train/model_common.py", line 317, in train_step_bce
+    pos_ns = (labels > 0) @ namespace_mask.to(device).float()
+RuntimeError: mat1 and mat2 shapes cannot be multiplied (256x350393 and 3x350393)
+[rank0]: Traceback (most recent call last):
+[rank0]:   File "/home/dataset-local/data_local/wengchuangchuang/LLaGO_EMNLP/train/train_bce.py", line 546, in <module>
+[rank0]:     main(args)
+[rank0]:   File "/home/dataset-local/data_local/wengchuangchuang/LLaGO_EMNLP/train/train_bce.py", line 497, in main
+[rank0]:     log = model.module.train_step_bce(model.module, optimizer, batch_bce, batch_reg, args)
+[rank0]:   File "/home/dataset-local/data_local/wengchuangchuang/LLaGO_EMNLP/train/model_common.py", line 317, in train_step_bce
+[rank0]:     pos_ns = (labels > 0) @ namespace_mask.to(device).float()
+[rank0]: RuntimeError: mat1 and mat2 shapes cannot be multiplied (256x350393 and 3x350393)

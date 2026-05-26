@@ -1,0 +1,107 @@
+2026-05-06 19:35:25,546 INFO    MainThread:2421352 [wandb_setup.py:_flush():81] Current SDK version is 0.24.0
+2026-05-06 19:35:25,547 INFO    MainThread:2421352 [wandb_setup.py:_flush():81] Configure stats pid to 2421352
+2026-05-06 19:35:25,547 INFO    MainThread:2421352 [wandb_setup.py:_flush():81] Loading settings from environment variables
+2026-05-06 19:35:25,547 INFO    MainThread:2421352 [wandb_init.py:setup_run_log_directory():717] Logging user logs to /home/dataset-local/data_local/wengchuangchuang/LLaGO_EMNLP/wandb/run-20260506_193525-kqkdiler/logs/debug.log
+2026-05-06 19:35:25,547 INFO    MainThread:2421352 [wandb_init.py:setup_run_log_directory():718] Logging internal logs to /home/dataset-local/data_local/wengchuangchuang/LLaGO_EMNLP/wandb/run-20260506_193525-kqkdiler/logs/debug-internal.log
+2026-05-06 19:35:25,547 INFO    MainThread:2421352 [wandb_init.py:init():844] calling init triggers
+2026-05-06 19:35:25,547 INFO    MainThread:2421352 [wandb_init.py:init():849] wandb.init called with sweep_config: {}
+config: {'data_path': '/home/dataset-local/data_local/wengchuangchuang/LLaGO_EMNLP/data/ProteinGO_Real', 'dataset': 'ProteinGO_Real', 'log_file_path': './log_bce.txt', 'entity_struct_embeddings_path': '/home/dataset-local/data_local/wengchuangchuang/LLaGO_EMNLP/data/ProteinGO_Real/entity_struct_embeddings.npy', 'entity_struct_mask_path': '/home/dataset-local/data_local/wengchuangchuang/LLaGO_EMNLP/data/ProteinGO_Real/entity_struct_mask.npy', 'relation_id': 8, 'pos_weight': 100.0, 'lambda_reg': 0.1, 'lambda_hier': 0.1, 'hier_margin': 0.0, 'lambda_hard_neg': 0.0, 'hard_neg_topk': 64, 'hard_neg_mode': 'global', 'go_ancestor_path': '', 'go_namespace_map_path': '', 'train_file_name': 'inductive_train.tsv', 'valid_file_name': 'inductive_valid.tsv', 'namespace_split_mode': 'inductive', 'double_entity_embedding': False, 'double_relation_embedding': False, 'triple_relation_embedding': False, 'negative_sample_size': 128, 'hidden_dim': 1024, 'gamma': 12.0, 'negative_adversarial_sampling': False, 'adversarial_temperature': 1.0, 'batch_size': 256, 'regularization': 0.0, 'hake_p': 0.5, 'hake_m': 0.5, 'test_batch_size': 16, 'model': 'DistMult', 'distance_metric': 'cosine', 'rho': 0.6, 'zeta_2': 0.5, 'zeta_3': 1.8, 'text_dist_constraint': 'true', 'head_text_only_dropout': 0.0, 'bce_chunk_size': 4096, 'max_steps': 100000, 'warm_up_steps': None, 'save_checkpoint_steps': 10000, 'log_steps': 100, 'valid_steps': 10000, 'valid_eval_batch_size': 4, 'cuda': True, 'uni_weight': False, 'learning_rate': 0.0001, 'cpu_num': 16, 'init_checkpoint': '', 'save_path': 'outputs/train_runs/ablation_hardneg', 'nentity': 0, 'nrelation': 0, 'do_train': True, 'do_valid': True, 'do_test': False, '_wandb': {}}
+2026-05-06 19:35:25,547 INFO    MainThread:2421352 [wandb_init.py:init():892] starting backend
+2026-05-06 19:35:25,841 INFO    MainThread:2421352 [wandb_init.py:init():895] sending inform_init request
+2026-05-06 19:35:25,848 INFO    MainThread:2421352 [wandb_init.py:init():903] backend started and connected
+2026-05-06 19:35:25,861 INFO    MainThread:2421352 [wandb_init.py:init():973] updated telemetry
+2026-05-06 19:35:25,873 INFO    MainThread:2421352 [wandb_init.py:init():997] communicating run to backend with 90.0 second timeout
+2026-05-06 19:35:49,229 INFO    Thread-2 (wrapped_target):2421352 [retry.py:__call__():164] [no run ID] Retry attempt failed:
+Traceback (most recent call last):
+  File "/opt/conda/envs/PyG/lib/python3.10/site-packages/urllib3/connectionpool.py", line 773, in urlopen
+    self._prepare_proxy(conn)
+  File "/opt/conda/envs/PyG/lib/python3.10/site-packages/urllib3/connectionpool.py", line 1042, in _prepare_proxy
+    conn.connect()
+  File "/opt/conda/envs/PyG/lib/python3.10/site-packages/urllib3/connection.py", line 796, in connect
+    sock_and_verified = _ssl_wrap_socket_and_match_hostname(
+  File "/opt/conda/envs/PyG/lib/python3.10/site-packages/urllib3/connection.py", line 975, in _ssl_wrap_socket_and_match_hostname
+    ssl_sock = ssl_wrap_socket(
+  File "/opt/conda/envs/PyG/lib/python3.10/site-packages/urllib3/util/ssl_.py", line 483, in ssl_wrap_socket
+    ssl_sock = _ssl_wrap_socket_impl(sock, context, tls_in_tls, server_hostname)
+  File "/opt/conda/envs/PyG/lib/python3.10/site-packages/urllib3/util/ssl_.py", line 527, in _ssl_wrap_socket_impl
+    return ssl_context.wrap_socket(sock, server_hostname=server_hostname)
+  File "/opt/conda/envs/PyG/lib/python3.10/ssl.py", line 513, in wrap_socket
+    return self.sslsocket_class._create(
+  File "/opt/conda/envs/PyG/lib/python3.10/ssl.py", line 1104, in _create
+    self.do_handshake()
+  File "/opt/conda/envs/PyG/lib/python3.10/ssl.py", line 1375, in do_handshake
+    self._sslobj.do_handshake()
+ConnectionResetError: [Errno 104] Connection reset by peer
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/opt/conda/envs/PyG/lib/python3.10/site-packages/requests/adapters.py", line 644, in send
+    resp = conn.urlopen(
+  File "/opt/conda/envs/PyG/lib/python3.10/site-packages/urllib3/connectionpool.py", line 841, in urlopen
+    retries = retries.increment(
+  File "/opt/conda/envs/PyG/lib/python3.10/site-packages/urllib3/util/retry.py", line 474, in increment
+    raise reraise(type(error), error, _stacktrace)
+  File "/opt/conda/envs/PyG/lib/python3.10/site-packages/urllib3/util/util.py", line 38, in reraise
+    raise value.with_traceback(tb)
+  File "/opt/conda/envs/PyG/lib/python3.10/site-packages/urllib3/connectionpool.py", line 773, in urlopen
+    self._prepare_proxy(conn)
+  File "/opt/conda/envs/PyG/lib/python3.10/site-packages/urllib3/connectionpool.py", line 1042, in _prepare_proxy
+    conn.connect()
+  File "/opt/conda/envs/PyG/lib/python3.10/site-packages/urllib3/connection.py", line 796, in connect
+    sock_and_verified = _ssl_wrap_socket_and_match_hostname(
+  File "/opt/conda/envs/PyG/lib/python3.10/site-packages/urllib3/connection.py", line 975, in _ssl_wrap_socket_and_match_hostname
+    ssl_sock = ssl_wrap_socket(
+  File "/opt/conda/envs/PyG/lib/python3.10/site-packages/urllib3/util/ssl_.py", line 483, in ssl_wrap_socket
+    ssl_sock = _ssl_wrap_socket_impl(sock, context, tls_in_tls, server_hostname)
+  File "/opt/conda/envs/PyG/lib/python3.10/site-packages/urllib3/util/ssl_.py", line 527, in _ssl_wrap_socket_impl
+    return ssl_context.wrap_socket(sock, server_hostname=server_hostname)
+  File "/opt/conda/envs/PyG/lib/python3.10/ssl.py", line 513, in wrap_socket
+    return self.sslsocket_class._create(
+  File "/opt/conda/envs/PyG/lib/python3.10/ssl.py", line 1104, in _create
+    self.do_handshake()
+  File "/opt/conda/envs/PyG/lib/python3.10/ssl.py", line 1375, in do_handshake
+    self._sslobj.do_handshake()
+urllib3.exceptions.ProtocolError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/opt/conda/envs/PyG/lib/python3.10/site-packages/wandb/sdk/lib/retry.py", line 157, in __call__
+    result = self._call_fn(*args, **kwargs)
+  File "/opt/conda/envs/PyG/lib/python3.10/site-packages/wandb/sdk/internal/internal_api.py", line 397, in execute
+    return self.client.execute(*args, **kwargs)  # type: ignore
+  File "/opt/conda/envs/PyG/lib/python3.10/site-packages/wandb/vendor/gql-0.2.0/wandb_gql/client.py", line 52, in execute
+    result = self._get_result(document, *args, **kwargs)
+  File "/opt/conda/envs/PyG/lib/python3.10/site-packages/wandb/vendor/gql-0.2.0/wandb_gql/client.py", line 60, in _get_result
+    return self.transport.execute(document, *args, **kwargs)
+  File "/opt/conda/envs/PyG/lib/python3.10/site-packages/wandb/sdk/lib/gql_request.py", line 70, in execute
+    request = self.session.post(self.url, **post_args)
+  File "/opt/conda/envs/PyG/lib/python3.10/site-packages/requests/sessions.py", line 637, in post
+    return self.request("POST", url, data=data, json=json, **kwargs)
+  File "/opt/conda/envs/PyG/lib/python3.10/site-packages/requests/sessions.py", line 589, in request
+    resp = self.send(prep, **send_kwargs)
+  File "/opt/conda/envs/PyG/lib/python3.10/site-packages/requests/sessions.py", line 703, in send
+    r = adapter.send(request, **kwargs)
+  File "/opt/conda/envs/PyG/lib/python3.10/site-packages/requests/adapters.py", line 659, in send
+    raise ConnectionError(err, request=request)
+requests.exceptions.ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+2026-05-06 19:36:16,790 WARNING MainThread:2421352 [wandb_init.py:init():1589] [no run ID] interrupted
+Traceback (most recent call last):
+  File "/opt/conda/envs/PyG/lib/python3.10/site-packages/wandb/sdk/wandb_init.py", line 1580, in init
+    run = wi.init(run_settings, run_config, run_printer)
+  File "/opt/conda/envs/PyG/lib/python3.10/site-packages/wandb/sdk/wandb_init.py", line 1008, in init
+    result = wait_with_progress(
+  File "/opt/conda/envs/PyG/lib/python3.10/site-packages/wandb/sdk/mailbox/wait_with_progress.py", line 23, in wait_with_progress
+    return wait_all_with_progress(
+  File "/opt/conda/envs/PyG/lib/python3.10/site-packages/wandb/sdk/mailbox/wait_with_progress.py", line 77, in wait_all_with_progress
+    return asyncer.run(progress_loop_with_timeout)
+  File "/opt/conda/envs/PyG/lib/python3.10/site-packages/wandb/sdk/lib/asyncio_manager.py", line 136, in run
+    return future.result()
+  File "/opt/conda/envs/PyG/lib/python3.10/concurrent/futures/_base.py", line 453, in result
+    self._condition.wait(timeout)
+  File "/opt/conda/envs/PyG/lib/python3.10/threading.py", line 320, in wait
+    waiter.acquire()
+KeyboardInterrupt
+2026-05-06 19:36:16,794 INFO    wandb-AsyncioManager-main:2421352 [service_client.py:_forward_responses():80] Reached EOF.
+2026-05-06 19:36:16,794 INFO    wandb-AsyncioManager-main:2421352 [mailbox.py:close():137] Closing mailbox, abandoning 2 handles.

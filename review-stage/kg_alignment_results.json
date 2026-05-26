@@ -1,0 +1,15 @@
+{
+  "pairwise_correlation": {
+    "text_sim_vs_struct_sim": -0.0115,
+    "text_sim_vs_trained_sim": 0.1213,
+    "delta": 0.1327
+  },
+  "jaccard_vs_similarity": {
+    "corr_jaccard_vs_text_sim": 0.0791,
+    "corr_jaccard_vs_struct_sim": 0.0303,
+    "corr_jaccard_vs_trained_sim": 0.1029,
+    "delta_corr": 0.0726
+  },
+  "sample_size": 2000,
+  "n_pairs": 50000
+}

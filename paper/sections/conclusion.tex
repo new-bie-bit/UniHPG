@@ -1,0 +1,8 @@
+\section{Conclusion}
+
+We presented UniHPG, a unified framework for structured-output prediction over hierarchical label spaces, evaluated on protein function prediction with Gene Ontology annotations.
+UniHPG formulates this as protein--GO link prediction, combining frozen text-derived embeddings with trainable KG embeddings under a single scoring function for both transductive and inductive inference.
+Experiments demonstrate +20--41 Fmax improvement over sequence-only baselines and +0.14--0.19 Fmax over retrieval-only label transfer, with effect sizes of +0.12--0.38 per-protein AUPRC (all 95\% CIs exclude zero).
+
+Our systematic analysis yields findings transferable to NLP structured-output tasks: (1) frozen text embeddings are the dominant component---the KG's role is to align the scoring space with pre-existing text semantics, not to learn semantics from scratch; (2) training-time relational structure improves entity representations for inductive generalization, while inference-time graph propagation contributes negligibly; (3) hierarchical and hard-negative regularizers provide modest gains (+1.6--6.0 Fmax) at 35\% training overhead, making them worthwhile when training cost is amortized but dispensable for rapid prototyping.
+The core finding---that a text-enhanced KG scoring function with anchor-based retrieval unifies transductive and inductive structured prediction---is applicable beyond protein biology to any domain with hierarchical label spaces and entity-level text descriptions.

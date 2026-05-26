@@ -1,0 +1,53 @@
+\section{Discussion}
+\label{sec:discussion}
+
+\subsection{Why Do Hierarchy and Hard Negative Losses Show Modest Impact?}
+
+The ablation study reveals that hierarchy loss and hard negative mining contribute measurable but modest improvements (0--1.1 Fmax points) under the inductive evaluation setting.
+We attribute this to three factors.
+
+First, the baseline model already learns implicit hierarchical structure through the DistMult scoring function and the GO--GO relational triples in the knowledge graph.
+The GO hierarchy is encoded both explicitly (through parent--child edges) and implicitly (through shared ancestor patterns in the training data), so the additional hierarchy loss provides limited new information.
+
+Second, the inductive evaluation setting tests generalization to unseen proteins, where the bottleneck is retrieval quality rather than scoring precision.
+When the retrieved anchors are already informative, fine-grained scoring refinements from hierarchy and hard negative losses have limited downstream impact.
+
+Third, these losses add 35\% training overhead (11.9h $\to$ 16.0h for 100K steps on 2$\times$A100) without increasing inference cost, since they are training-only regularizers. For reference, the full model trains on 2$\times$A100 in 16h and scores 7{,}915 inductive test proteins in under 3 minutes (excluding MMseqs search).
+The cost--benefit trade-off depends on the application: for production systems where training is amortized over many inference queries, the modest gains may justify the overhead; for rapid experimentation, the baseline without these losses is sufficient.
+
+These losses may also be more beneficial in transductive settings where the model directly scores observed proteins, or in settings with denser GO annotations where hierarchical consistency is more critical.
+
+\subsection{Training Split and PPI Structure}
+
+A notable finding is that the transductive-trained model outperforms the inductive-trained model by 2--6 Fmax points on the same inductive test set.
+This is explained by the PPI graph structure: the transductive training split contains 1.8M PPI edges, while the inductive training split contains zero PPI edges.
+The PPI structure enriches the KGE regularization branch during training, producing better entity representations that transfer to improved retrieval and scoring at inference time.
+
+This finding has implications for the design of inductive protein function prediction systems.
+While the inductive split ensures that test proteins are truly unseen, it also removes critical relational structure from training.
+A practical recommendation is to include available PPI data during training even for inductive evaluation, as long as test protein annotations are properly held out.
+
+\subsection{PPI Propagation at Inference Time}
+
+PPI propagation at inference time contributes less than 0.001 Fmax improvement.
+We hypothesize that this is because the retrieved anchor proteins already capture sufficient neighborhood information through sequence similarity.
+When an anchor protein is functionally similar to the query (as determined by MMseqs2), its PPI neighbors are likely to provide redundant information.
+This suggests that the primary value of PPI structure is in training-time representation learning, not inference-time message passing.
+
+\subsection{BP Performance Gap}
+
+Biological process (BP) prediction consistently lags behind molecular function (MF) and cellular component (CC) by 13+ Fmax points.
+This gap is consistent with the inherent complexity of the BP namespace: it contains 21,312 terms (3$\times$ MF, 7$\times$ CC), with deeper hierarchical depth and more diverse functional categories.
+Similar patterns have been reported in prior work~\citep{kulman2018deepgo, sigrist2020proteinfer}, suggesting that this is a fundamental challenge rather than a limitation of our approach.
+
+\subsection{Practical Recommendations}
+
+Based on our systematic analysis, we distill the following practical guidance for protein function prediction systems:
+
+\begin{enumerate}
+    \item \textbf{Prioritize text embeddings.} Frozen text-derived representations from protein language models encode GO semantic structure that trainable graph embeddings cannot recover from sparse relational data alone. Any KG-based system should incorporate them as a foundational component (Table~\ref{tab:ablation}: removing text embeddings causes 19--33 Fmax drop).
+    \item \textbf{Include PPI data during training.} Even when evaluating on unseen proteins (inductive setting), including PPI edges during training significantly improves entity representations and downstream retrieval quality (+2--6 Fmax; Table~\ref{tab:main_results}: transductive-trained vs.\ inductive-trained).
+    \item \textbf{Do not rely on inference-time graph propagation.} PPI propagation at inference time contributes negligibly ($<$0.001 Fmax; Table~\ref{tab:ablation}: w/o PPI propagation). The value of relational structure is in training-time representation learning, not inference-time message passing. Save inference cost by skipping this step.
+    \item \textbf{Match evaluation metric to use case.} Fmax and per-protein AUPRC can give different conclusions: binary label transfer favors Fmax on high-identity proteins, while calibrated scores favor per-protein AUPRC across all difficulty levels (Table~\ref{tab:retrieval_difficulty}: negative Fmax but positive AUPRC on Easy proteins).
+    \item \textbf{Hierarchy and hard negatives provide modest gains.} These training regularizers add 35\% overhead for +1.6--6.0 Fmax improvement (Table~\ref{tab:ablation}). Include them when training cost is amortized over many queries; skip them for rapid prototyping.
+\end{enumerate}

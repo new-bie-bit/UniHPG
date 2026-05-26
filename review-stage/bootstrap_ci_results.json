@@ -1,0 +1,277 @@
+{
+  "n_bootstrap": 1000,
+  "ci_level": 0.95,
+  "seed": 42,
+  "results": {
+    "BP": {
+      "Hard (<30%)": {
+        "n_proteins": 119,
+        "n_valid": 119,
+        "mmseqs_fmax": 0.3573,
+        "unihpg_fmax": 0.3973,
+        "delta_fmax": 0.04,
+        "mmseqs_mean_pauprc": 0.2374,
+        "mmseqs_mean_pauprc_ci": [
+          0.1806,
+          0.2934
+        ],
+        "unihpg_mean_pauprc": 0.429,
+        "unihpg_mean_pauprc_ci": [
+          0.3646,
+          0.4901
+        ],
+        "delta_pauprc": 0.1916,
+        "delta_pauprc_ci": [
+          0.1517,
+          0.2323
+        ]
+      },
+      "Medium (30-60%)": {
+        "n_proteins": 481,
+        "n_valid": 481,
+        "mmseqs_fmax": 0.3806,
+        "unihpg_fmax": 0.4342,
+        "delta_fmax": 0.0536,
+        "mmseqs_mean_pauprc": 0.2442,
+        "mmseqs_mean_pauprc_ci": [
+          0.2162,
+          0.2697
+        ],
+        "unihpg_mean_pauprc": 0.5074,
+        "unihpg_mean_pauprc_ci": [
+          0.4801,
+          0.5334
+        ],
+        "delta_pauprc": 0.2632,
+        "delta_pauprc_ci": [
+          0.2392,
+          0.2865
+        ]
+      },
+      "Easy (>60%)": {
+        "n_proteins": 907,
+        "n_valid": 907,
+        "mmseqs_fmax": 0.6501,
+        "unihpg_fmax": 0.5748,
+        "delta_fmax": -0.0753,
+        "mmseqs_mean_pauprc": 0.5484,
+        "mmseqs_mean_pauprc_ci": [
+          0.5201,
+          0.5763
+        ],
+        "unihpg_mean_pauprc": 0.6665,
+        "unihpg_mean_pauprc_ci": [
+          0.6466,
+          0.6878
+        ],
+        "delta_pauprc": 0.1181,
+        "delta_pauprc_ci": [
+          0.0984,
+          0.1366
+        ]
+      },
+      "Overall": {
+        "n_proteins": 1800,
+        "n_valid": 1800,
+        "mmseqs_fmax": 0.5001,
+        "unihpg_fmax": 0.4687,
+        "delta_fmax": -0.0314,
+        "mmseqs_mean_pauprc": 0.3575,
+        "mmseqs_mean_pauprc_ci": [
+          0.3392,
+          0.3765
+        ],
+        "unihpg_mean_pauprc": 0.5,
+        "unihpg_mean_pauprc_ci": [
+          0.4836,
+          0.518
+        ],
+        "delta_pauprc": 0.1425,
+        "delta_pauprc_ci": [
+          0.1302,
+          0.1555
+        ]
+      }
+    },
+    "MF": {
+      "Hard (<30%)": {
+        "n_proteins": 90,
+        "n_valid": 90,
+        "mmseqs_fmax": 0.5148,
+        "unihpg_fmax": 0.5742,
+        "delta_fmax": 0.0595,
+        "mmseqs_mean_pauprc": 0.3911,
+        "mmseqs_mean_pauprc_ci": [
+          0.3219,
+          0.4654
+        ],
+        "unihpg_mean_pauprc": 0.6319,
+        "unihpg_mean_pauprc_ci": [
+          0.5595,
+          0.7013
+        ],
+        "delta_pauprc": 0.2407,
+        "delta_pauprc_ci": [
+          0.1906,
+          0.2943
+        ]
+      },
+      "Medium (30-60%)": {
+        "n_proteins": 375,
+        "n_valid": 375,
+        "mmseqs_fmax": 0.5623,
+        "unihpg_fmax": 0.6407,
+        "delta_fmax": 0.0783,
+        "mmseqs_mean_pauprc": 0.4113,
+        "mmseqs_mean_pauprc_ci": [
+          0.3719,
+          0.4496
+        ],
+        "unihpg_mean_pauprc": 0.7492,
+        "unihpg_mean_pauprc_ci": [
+          0.7171,
+          0.7778
+        ],
+        "delta_pauprc": 0.3379,
+        "delta_pauprc_ci": [
+          0.3046,
+          0.3765
+        ]
+      },
+      "Easy (>60%)": {
+        "n_proteins": 659,
+        "n_valid": 659,
+        "mmseqs_fmax": 0.7425,
+        "unihpg_fmax": 0.7165,
+        "delta_fmax": -0.026,
+        "mmseqs_mean_pauprc": 0.6048,
+        "mmseqs_mean_pauprc_ci": [
+          0.5736,
+          0.6392
+        ],
+        "unihpg_mean_pauprc": 0.7844,
+        "unihpg_mean_pauprc_ci": [
+          0.7615,
+          0.8063
+        ],
+        "delta_pauprc": 0.1796,
+        "delta_pauprc_ci": [
+          0.1531,
+          0.2066
+        ]
+      },
+      "Overall": {
+        "n_proteins": 1275,
+        "n_valid": 1275,
+        "mmseqs_fmax": 0.6255,
+        "unihpg_fmax": 0.6385,
+        "delta_fmax": 0.0129,
+        "mmseqs_mean_pauprc": 0.4613,
+        "mmseqs_mean_pauprc_ci": [
+          0.4375,
+          0.4853
+        ],
+        "unihpg_mean_pauprc": 0.6705,
+        "unihpg_mean_pauprc_ci": [
+          0.6511,
+          0.69
+        ],
+        "delta_pauprc": 0.2092,
+        "delta_pauprc_ci": [
+          0.192,
+          0.2274
+        ]
+      }
+    },
+    "CC": {
+      "Hard (<30%)": {
+        "n_proteins": 88,
+        "n_valid": 88,
+        "mmseqs_fmax": 0.4846,
+        "unihpg_fmax": 0.524,
+        "delta_fmax": 0.0394,
+        "mmseqs_mean_pauprc": 0.2492,
+        "mmseqs_mean_pauprc_ci": [
+          0.1981,
+          0.307
+        ],
+        "unihpg_mean_pauprc": 0.548,
+        "unihpg_mean_pauprc_ci": [
+          0.4792,
+          0.6157
+        ],
+        "delta_pauprc": 0.2988,
+        "delta_pauprc_ci": [
+          0.2462,
+          0.3563
+        ]
+      },
+      "Medium (30-60%)": {
+        "n_proteins": 333,
+        "n_valid": 333,
+        "mmseqs_fmax": 0.4997,
+        "unihpg_fmax": 0.5853,
+        "delta_fmax": 0.0856,
+        "mmseqs_mean_pauprc": 0.32,
+        "mmseqs_mean_pauprc_ci": [
+          0.2888,
+          0.3542
+        ],
+        "unihpg_mean_pauprc": 0.7047,
+        "unihpg_mean_pauprc_ci": [
+          0.6756,
+          0.7349
+        ],
+        "delta_pauprc": 0.3847,
+        "delta_pauprc_ci": [
+          0.3516,
+          0.4153
+        ]
+      },
+      "Easy (>60%)": {
+        "n_proteins": 826,
+        "n_valid": 826,
+        "mmseqs_fmax": 0.7731,
+        "unihpg_fmax": 0.738,
+        "delta_fmax": -0.0351,
+        "mmseqs_mean_pauprc": 0.6827,
+        "mmseqs_mean_pauprc_ci": [
+          0.6562,
+          0.7087
+        ],
+        "unihpg_mean_pauprc": 0.8381,
+        "unihpg_mean_pauprc_ci": [
+          0.8229,
+          0.8535
+        ],
+        "delta_pauprc": 0.1554,
+        "delta_pauprc_ci": [
+          0.1348,
+          0.1761
+        ]
+      },
+      "Overall": {
+        "n_proteins": 1479,
+        "n_valid": 1479,
+        "mmseqs_fmax": 0.6242,
+        "unihpg_fmax": 0.6222,
+        "delta_fmax": -0.002,
+        "mmseqs_mean_pauprc": 0.4688,
+        "mmseqs_mean_pauprc_ci": [
+          0.4471,
+          0.4905
+        ],
+        "unihpg_mean_pauprc": 0.66,
+        "unihpg_mean_pauprc_ci": [
+          0.6414,
+          0.6794
+        ],
+        "delta_pauprc": 0.1912,
+        "delta_pauprc_ci": [
+          0.177,
+          0.2064
+        ]
+      }
+    }
+  }
+}

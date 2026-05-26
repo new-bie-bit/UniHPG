@@ -1,0 +1,14 @@
+{
+  "createdb_cmd": [
+    "/home/dataset-local/data_local/wengchuangchuang/LLaGO_MMseq2/mmseqs/mmseqs/bin/mmseqs",
+    "createdb",
+    "/home/dataset-local/data_local/wengchuangchuang/LLaGO_MMseq2/mmseqs/tmp/train_plus_test_data.fasta",
+    "/home/dataset-local/data_local/wengchuangchuang/LLaGO_MMseq2/mmseqs/db/target_train_plus_test_data.fasta_c18e0297e5b418b9/targetDB",
+    "-v",
+    "0"
+  ],
+  "fasta_path": "/home/dataset-local/data_local/wengchuangchuang/LLaGO_MMseq2/mmseqs/tmp/train_plus_test_data.fasta",
+  "fasta_sha256": "c18e0297e5b418b9b6c4df7a18df49b80181534ba03813ed8fe22c79fa435277",
+  "mmseqs_bin": "/home/dataset-local/data_local/wengchuangchuang/LLaGO_MMseq2/mmseqs/mmseqs/bin/mmseqs",
+  "mmseqs_version": "8cc5ce367b5638c4306c2d7cfc652dd099a4643f"
+}

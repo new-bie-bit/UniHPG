@@ -1,0 +1,7 @@
+{"time":"2026-04-29T11:57:15.953931748+08:00","level":"INFO","msg":"stream: starting","core version":"0.24.0"}
+{"time":"2026-04-29T11:57:18.343622649+08:00","level":"INFO","msg":"stream: created new stream","id":"td516qmh"}
+{"time":"2026-04-29T11:57:18.34367505+08:00","level":"INFO","msg":"handler: started","stream_id":"td516qmh"}
+{"time":"2026-04-29T11:57:18.343766352+08:00","level":"INFO","msg":"stream: started","id":"td516qmh"}
+{"time":"2026-04-29T11:57:18.343775043+08:00","level":"INFO","msg":"writer: started","stream_id":"td516qmh"}
+{"time":"2026-04-29T11:57:18.343790598+08:00","level":"INFO","msg":"sender: started","stream_id":"td516qmh"}
+{"time":"2026-04-29T12:01:42.177804599+08:00","level":"INFO","msg":"stream: closing","id":"td516qmh"}

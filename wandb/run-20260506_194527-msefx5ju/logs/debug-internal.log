@@ -1,0 +1,33 @@
+{"time":"2026-05-06T19:45:28.061581174+08:00","level":"INFO","msg":"stream: starting","core version":"0.24.0"}
+{"time":"2026-05-06T19:45:33.369671899+08:00","level":"INFO","msg":"stream: created new stream","id":"msefx5ju"}
+{"time":"2026-05-06T19:45:33.369741133+08:00","level":"INFO","msg":"handler: started","stream_id":"msefx5ju"}
+{"time":"2026-05-06T19:45:33.369844227+08:00","level":"INFO","msg":"stream: started","id":"msefx5ju"}
+{"time":"2026-05-06T19:45:33.369852764+08:00","level":"INFO","msg":"writer: started","stream_id":"msefx5ju"}
+{"time":"2026-05-06T19:45:33.369866768+08:00","level":"INFO","msg":"sender: started","stream_id":"msefx5ju"}
+{"time":"2026-05-06T19:45:39.286075196+08:00","level":"INFO","msg":"api: retrying error","error":"Post \"https://api.wandb.ai/files/wenglin0033-/LLaGO/msefx5ju/file_stream\": read tcp 127.0.0.1:33638->127.0.0.1:7890: read: connection reset by peer"}
+{"time":"2026-05-06T21:51:47.921473202+08:00","level":"INFO","msg":"api: retrying HTTP error","status":500,"url":"https://api.wandb.ai/files/wenglin0033-/LLaGO/msefx5ju/file_stream","body":"{\"error\":\"context deadline exceeded\"}"}
+{"time":"2026-05-06T21:52:46.647733539+08:00","level":"INFO","msg":"api: retrying HTTP error","status":500,"url":"https://api.wandb.ai/files/wenglin0033-/LLaGO/msefx5ju/file_stream","body":"{\"error\":\"context deadline exceeded\"}"}
+{"time":"2026-05-06T22:49:48.936378124+08:00","level":"INFO","msg":"api: retrying error","error":"Post \"https://api.wandb.ai/files/wenglin0033-/LLaGO/msefx5ju/file_stream\": context deadline exceeded"}
+{"time":"2026-05-06T22:52:51.288154186+08:00","level":"INFO","msg":"api: retrying error","error":"Post \"https://api.wandb.ai/files/wenglin0033-/LLaGO/msefx5ju/file_stream\": net/http: request canceled while waiting for connection (Client.Timeout exceeded while awaiting headers)"}
+{"time":"2026-05-06T22:55:55.888263487+08:00","level":"INFO","msg":"api: retrying error","error":"Post \"https://api.wandb.ai/files/wenglin0033-/LLaGO/msefx5ju/file_stream\": net/http: request canceled while waiting for connection (Client.Timeout exceeded while awaiting headers)"}
+{"time":"2026-05-06T22:59:05.493636667+08:00","level":"INFO","msg":"api: retrying error","error":"Post \"https://api.wandb.ai/files/wenglin0033-/LLaGO/msefx5ju/file_stream\": context deadline exceeded"}
+{"time":"2026-05-06T23:02:23.951038683+08:00","level":"INFO","msg":"api: retrying error","error":"Post \"https://api.wandb.ai/files/wenglin0033-/LLaGO/msefx5ju/file_stream\": net/http: request canceled while waiting for connection (Client.Timeout exceeded while awaiting headers)"}
+{"time":"2026-05-06T23:05:56.84076227+08:00","level":"INFO","msg":"api: retrying error","error":"Post \"https://api.wandb.ai/files/wenglin0033-/LLaGO/msefx5ju/file_stream\": context deadline exceeded"}
+{"time":"2026-05-06T23:09:56.842434123+08:00","level":"INFO","msg":"api: retrying error","error":"Post \"https://api.wandb.ai/files/wenglin0033-/LLaGO/msefx5ju/file_stream\": context deadline exceeded"}
+{"time":"2026-05-06T23:13:56.844167786+08:00","level":"INFO","msg":"api: retrying error","error":"Post \"https://api.wandb.ai/files/wenglin0033-/LLaGO/msefx5ju/file_stream\": context deadline exceeded"}
+{"time":"2026-05-06T23:17:56.845877833+08:00","level":"INFO","msg":"api: retrying error","error":"Post \"https://api.wandb.ai/files/wenglin0033-/LLaGO/msefx5ju/file_stream\": context deadline exceeded"}
+{"time":"2026-05-06T23:21:56.84647472+08:00","level":"INFO","msg":"api: retrying error","error":"Post \"https://api.wandb.ai/files/wenglin0033-/LLaGO/msefx5ju/file_stream\": net/http: request canceled while waiting for connection (Client.Timeout exceeded while awaiting headers)"}
+{"time":"2026-05-06T23:25:56.847404549+08:00","level":"INFO","msg":"api: retrying error","error":"Post \"https://api.wandb.ai/files/wenglin0033-/LLaGO/msefx5ju/file_stream\": context deadline exceeded"}
+{"time":"2026-05-06T23:27:56.033392578+08:00","level":"INFO","msg":"api: retrying error","error":"Post \"https://api.wandb.ai/files/wenglin0033-/LLaGO/msefx5ju/file_stream\": read tcp 127.0.0.1:38366->127.0.0.1:7890: read: connection reset by peer"}
+{"time":"2026-05-06T23:28:56.034364901+08:00","level":"INFO","msg":"api: retrying error","error":"Post \"https://api.wandb.ai/files/wenglin0033-/LLaGO/msefx5ju/file_stream\": proxyconnect tcp: dial tcp 127.0.0.1:7890: connect: connection refused"}
+{"time":"2026-05-07T00:39:06.134810976+08:00","level":"INFO","msg":"api: retrying error","error":"Post \"https://api.wandb.ai/files/wenglin0033-/LLaGO/msefx5ju/file_stream\": unexpected EOF"}
+{"time":"2026-05-07T02:57:34.950832029+08:00","level":"INFO","msg":"api: retrying HTTP error","status":500,"url":"https://api.wandb.ai/files/wenglin0033-/LLaGO/msefx5ju/file_stream","body":"{\"error\":\"context deadline exceeded\"}"}
+{"time":"2026-05-07T03:01:25.015247766+08:00","level":"INFO","msg":"api: retrying HTTP error","status":408,"url":"https://api.wandb.ai/files/wenglin0033-/LLaGO/msefx5ju/file_stream","body":"stream timeout"}
+{"time":"2026-05-07T03:04:27.156580807+08:00","level":"INFO","msg":"api: retrying error","error":"Post \"https://api.wandb.ai/files/wenglin0033-/LLaGO/msefx5ju/file_stream\": net/http: request canceled (Client.Timeout exceeded while awaiting headers)"}
+{"time":"2026-05-07T03:07:31.589980339+08:00","level":"INFO","msg":"api: retrying error","error":"Post \"https://api.wandb.ai/files/wenglin0033-/LLaGO/msefx5ju/file_stream\": net/http: request canceled (Client.Timeout exceeded while awaiting headers)"}
+{"time":"2026-05-07T03:08:25.01515416+08:00","level":"INFO","msg":"api: retrying error","error":"Post \"https://api.wandb.ai/files/wenglin0033-/LLaGO/msefx5ju/file_stream\": unexpected EOF"}
+{"time":"2026-05-07T05:13:49.570067384+08:00","level":"INFO","msg":"stream: closing","id":"msefx5ju"}
+{"time":"2026-05-07T05:13:51.584448555+08:00","level":"INFO","msg":"fileTransfer: Close: file transfer manager closed"}
+{"time":"2026-05-07T05:13:52.381353924+08:00","level":"INFO","msg":"handler: closed","stream_id":"msefx5ju"}
+{"time":"2026-05-07T05:13:52.38149311+08:00","level":"INFO","msg":"sender: closed","stream_id":"msefx5ju"}
+{"time":"2026-05-07T05:13:52.381515064+08:00","level":"INFO","msg":"stream: closed","id":"msefx5ju"}

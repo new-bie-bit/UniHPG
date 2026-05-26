@@ -1,0 +1,87 @@
+\label{sec:method}
+\section{Method}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/figure1.png}
+\caption{
+Overview of UniHPG.
+(A) Training: text-enhanced KG embedding with multi-label BCE + hierarchy + hard negative + KGE losses.
+(B) Anchor retrieval via multi-source similarity (sequence, language model, label-space).
+(C) Inductive prediction: PPI neighborhood averaging + shared protein--GO scoring.
+}
+\label{fig:framework}
+\end{figure*}
+
+UniHPG builds on the text-enhanced KGE framework of LLaDR~\citep{xiang2025lladr}, which injects LLM-derived textual representations into knowledge graph embeddings for link prediction.
+We adapt this framework to protein function prediction with modifications to the training objective (multi-label BCE + hierarchy + hard-negative losses), the inference pipeline (anchor-based inductive grounding), and the evaluation methodology (retrieval-difficulty stratification).
+
+\subsection{Problem Formulation}
+
+Let $\mathcal{P}$ denote the set of proteins and $\mathcal{G}$ denote the set of GO terms.
+We represent the biological knowledge base as a multi-relational graph $\mathcal{K} = (\mathcal{E}, \mathcal{R}, \mathcal{T})$, where $\mathcal{E}$ contains both protein and GO entities, $\mathcal{R}$ denotes relation types, and $\mathcal{T} = \{(h,r,t)\}$ is the set of observed triples.
+Protein function prediction is formulated as predicting whether a protein $p \in \mathcal{P}$ is associated with a GO term $g \in \mathcal{G}$ through a functional relation $r_f$.
+
+Given a protein--GO pair $(p,g)$, the model learns a scoring function $s(p,g) = \phi(\mathbf{e}_p, \mathbf{r}_f, \mathbf{e}_g)$, where $\mathbf{e}_p$ and $\mathbf{e}_g$ are entity representations, $\mathbf{r}_f$ is the function relation embedding, and $\phi(\cdot)$ is a KG scoring function (we use DistMult: $\phi(h,r,t) = \langle \mathbf{e}_h, \mathbf{r}, \mathbf{e}_t \rangle$).
+We consider both the transductive setting (query proteins observed during training) and the inductive setting (query proteins unseen, requiring grounding through external evidence).
+
+\subsection{Text-enhanced KG Encoder}
+
+For each entity $e \in \mathcal{E}$, we maintain a trainable graph embedding $\mathbf{z}_e$ and a frozen text-derived embedding $\mathbf{x}_e$ (from a pre-trained language model applied to entity names and descriptions).
+The final entity representation is:
+\begin{equation}
+\mathbf{e}_e = \rho \mathbf{z}_e + (1-\rho)\mathbf{x}_e,
+\end{equation}
+where $\rho \in [0,1]$ controls the contribution of graph structure vs.\ text semantics.
+Relations are represented by trainable embeddings $\mathbf{r} \in \mathbb{R}^d$.
+
+\subsection{Training Objective}
+
+The training loss combines four components.
+The primary multi-label BCE loss over protein--GO pairs:
+\begin{equation}
+\mathcal{L}_{\mathrm{BCE}}
+= -\frac{1}{|\mathcal{B}||\mathcal{G}|}
+\sum_{p,g}
+\big[ y_{p,g}\log \hat{y}_{p,g} + (1{-}y_{p,g})\log(1{-}\hat{y}_{p,g}) \big],
+\end{equation}
+where $\hat{y}_{p,g} = \sigma(\phi(\mathbf{e}_p, \mathbf{r}_f, \mathbf{e}_g))$.
+A hierarchy loss enforcing GO child--parent consistency:
+\begin{equation}
+\mathcal{L}_{\mathrm{hier}}
+= \frac{1}{|\mathcal{H}|} \sum_{(g_c,g_p)\in\mathcal{H}}
+\max(0, \hat{y}_{p,g_c}-\hat{y}_{p,g_p}+m).
+\end{equation}
+A hard negative loss suppressing plausible but incorrect GO candidates:
+\begin{equation}
+\mathcal{L}_{\mathrm{hard}}
+= \frac{1}{|\mathcal{N}_{\mathrm{hard}}|} \sum_{g \in \mathcal{N}_{\mathrm{hard}}}
+\mathrm{softplus}(s(p,g)).
+\end{equation}
+And a KGE negative-sampling loss over non-protein--GO triples (PPI, GO--GO):
+\begin{equation}
+\mathcal{L}_{\mathrm{KGE}}
+= -\frac{1}{2} \Big[ \log\sigma\phi^{+}
++ \frac{1}{K}\textstyle\sum_{k} \log\sigma(-\phi^{-}_k) \Big],
+\end{equation}
+where $\phi^{+} = \phi(h,r,t)$ and $\phi^{-}_k = \phi(h'_k,r,t'_k)$.
+The final objective is $\mathcal{L} = \mathcal{L}_{\mathrm{BCE}} + \lambda_{\mathrm{KGE}}\mathcal{L}_{\mathrm{KGE}} + \lambda_{\mathrm{hier}}\mathcal{L}_{\mathrm{hier}} + \lambda_{\mathrm{hard}}\mathcal{L}_{\mathrm{hard}} + \lambda_{\mathrm{reg}}\|\Theta\|_2^2$.
+
+\subsection{Inductive Grounding}
+
+For an unseen query protein $q$, no trainable graph embedding is available.
+UniHPG grounds $q$ by retrieving $K$ anchor proteins from the training graph using multi-source evidence (sequence similarity, PLM embeddings, label-space predictions).
+The retrieval score $R(q,a) = \sum_{v} \alpha_v R_v(q,a)$ is temperature-scaled to obtain anchor weights:
+\begin{equation}
+w_a = \exp(R(q,a)/\tau) \Big/ \textstyle\sum_{a'} \exp(R(q,a')/\tau).
+\end{equation}
+
+Retrieved anchors are propagated over the PPI graph via $L$-step neighborhood averaging:
+\begin{equation}
+\mathbf{z}^{(l+1)}_a
+= \tfrac{1}{2} \big( \mathbf{z}^{(l)}_a + \bar{\mathbf{z}}^{(l)}_{\mathcal{N}(a)} \big),
+\end{equation}
+where $\bar{\mathbf{z}}^{(l)}_{\mathcal{N}(a)}$ is the mean of neighbor embeddings.
+and aggregated as $\hat{\mathbf{z}}_q = \sum_{a} w_a \mathbf{z}^{(L)}_a$.
+The final inductive representation combines propagated structural evidence with the query text embedding: $\mathbf{e}_q = \rho \alpha \hat{\mathbf{z}}_q + (1-\rho)\mathbf{x}_q$.
+The same scoring function $\phi(\mathbf{e}_q, \mathbf{r}_f, \mathbf{e}_g)$ is used for inference, optionally followed by hierarchy correction over the GO DAG.

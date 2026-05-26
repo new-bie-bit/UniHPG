@@ -1,4 +1,5 @@
 import argparse
+import json
 import logging
 import os
 import pickle
@@ -7,18 +8,21 @@ import subprocess
 import sys
 import copy
 
+_repo_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if _repo_root not in sys.path:
+    sys.path.insert(0, _repo_root)
+
 import numpy as np
 import torch
 import torch.nn.functional as F
 from sklearn.metrics import precision_recall_curve, auc
 from tqdm import tqdm
-import pred_ensemble
+try:
+    import pred_ensemble
+except ImportError:
+    pred_ensemble = None
 
-_repo_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-if _repo_root not in sys.path:
-    sys.path.insert(0, _repo_root)
-
-from train.model_common import LLaDR
+from train.model_common import UniHPG
 from train.utils import read_entity_initial_embedding, read_triple
 
 EPS = 1e-8
@@ -779,6 +783,49 @@ def _maybe_run_mmseqs_cached_search(args, query_fasta, target_fasta, out_tsv):
     )
 
 
+def _format_mmseqs_result_tsv_arg(args, category):
+    raw = str(getattr(args, "retrieval_mmseqs_result_tsv", "") or "").strip()
+    if not raw:
+        return ""
+    split_key = str(getattr(args, "split_key", "") or "")
+    return raw.replace("{category}", category).replace("{split_key}", split_key)
+
+
+def _find_precomputed_mmseqs_result_tsv(args, category):
+    candidates = []
+
+    formatted = _format_mmseqs_result_tsv_arg(args, category)
+    if formatted:
+        candidates.append(formatted)
+
+    db_root = str(getattr(args, "retrieval_mmseqs_db_root", "") or "").strip()
+    split_key = str(getattr(args, "split_key", "") or "").strip()
+    if db_root:
+        tmp_dir = os.path.join(db_root, "tmp")
+        candidates.extend([
+            os.path.join(tmp_dir, f"v5_mmseqs_hits_{split_key}_{category}.tsv"),
+            os.path.join(tmp_dir, f"mmseqs_hits_{split_key}_{category}.tsv"),
+        ])
+
+    seen = set()
+    for path in candidates:
+        if not path or path in seen:
+            continue
+        seen.add(path)
+        if os.path.exists(path):
+            return path
+    return ""
+
+
+def _has_mmseqs_precomputed_results(args):
+    categories = (
+        "biological_process",
+        "molecular_function",
+        "cellular_component",
+    )
+    return all(_find_precomputed_mmseqs_result_tsv(args, category) for category in categories)
+
+
 def _load_meme_pack_for_category(args, category):
     if category == 'biological_process' and args.meme_pred_bp:
         return args.meme_pred_bp
@@ -1500,7 +1547,7 @@ def run_evaluation(args):
         args.nrelation = 1
 
     entity_text_embeddings = read_entity_initial_embedding(args)
-    kge_model = LLaDR(
+    kge_model = UniHPG(
         base_model=args.model, nentity=args.nentity, nrelation=args.nrelation,
         hidden_dim=args.hidden_dim, gamma=args.gamma,
         double_entity_embedding=args.double_entity_embedding,
@@ -1648,7 +1695,7 @@ def run_evaluation(args):
         elif not args.retrieval_mmseqs_query_fasta or not os.path.exists(args.retrieval_mmseqs_query_fasta):
             logging.warning("MMseqs retrieval disabled (query fasta missing): %s", getattr(args, "retrieval_mmseqs_query_fasta", ""))
             args.retrieval_use_mmseqs = False
-        elif _mmseqs_cached_search_to_tsv is None and not (getattr(args, "retrieval_mmseqs_result_tsv", "") and os.path.exists(args.retrieval_mmseqs_result_tsv)):
+        elif _mmseqs_cached_search_to_tsv is None and not _has_mmseqs_precomputed_results(args):
             logging.warning("MMseqs cached search not available; provide retrieval_mmseqs_result_tsv or ensure mmseqs module importable.")
             args.retrieval_use_mmseqs = False
 
@@ -1877,9 +1924,10 @@ def run_evaluation(args):
             if written <= 0:
                 logging.warning("MMseqs queries not found in fasta for category=%s; disabled", category)
             else:
-                out_tsv = getattr(args, "retrieval_mmseqs_result_tsv", "")
-                if out_tsv and os.path.exists(out_tsv):
-                    out_tsv_use = out_tsv
+                precomputed_out_tsv = _find_precomputed_mmseqs_result_tsv(args, category)
+                out_tsv = _format_mmseqs_result_tsv_arg(args, category)
+                if precomputed_out_tsv:
+                    out_tsv_use = precomputed_out_tsv
                 else:
                     if str(getattr(args, "predict_fasta", "") or "").strip():
                         out_tsv_use = ""
@@ -2374,6 +2422,11 @@ def run_evaluation(args):
 
 def main():
     args = construct_args()
+    if getattr(args, "pred_ensemble", "none") != "none" and pred_ensemble is None:
+        raise ImportError(
+            "pred_ensemble module is required when --pred_ensemble is enabled, "
+            "but it was not found in the repository."
+        )
     run_evaluation(args)
 
 

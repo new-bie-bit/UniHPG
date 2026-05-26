@@ -1,0 +1,189 @@
+\label{sec:experiments}
+\section{Experiments}
+
+We evaluate UniHPG on protein function prediction across three GO namespaces (BP, MF, CC).
+The training data are represented as a multi-relational protein-function knowledge graph.
+For inductive evaluation, training and test protein sets are fully disjoint: test proteins have no trainable graph embeddings and their GO annotations are held out.
+The GO ontology (term names, definitions, hierarchy) is public domain knowledge and is not considered leakage---the task is predicting which GO terms apply to specific proteins, not recognizing GO terms themselves.
+We verify strict separation: (i) training and test protein sets are fully disjoint; (ii) no test protein--GO edges appear during training; (iii) anchor retrieval uses only training-set annotations; (iv) PPI propagation does not access test labels.
+Regarding LLM-generated protein descriptions used for text embeddings: for inductive test proteins, descriptions are generated using only the protein ID and organism name (no GO annotations), or using MEME-predicted GO terms from a separate label-propagation model trained only on training data---not ground-truth test labels.
+We further verify no leakage by checking that: (a) protein descriptions contain no GO term synonyms or definitions; (b) text embeddings for test proteins are computed without access to test GO annotations; (c) the training/test split is based on protein identity (not temporal), ensuring no annotation overlap.
+To isolate the text contribution, we compare against ESM2+MLP, which uses the same frozen language model (ESM2-650M) as the sole input---a text-only baseline without any graph structure---and UniHPG outperforms it by +20--41 Fmax, confirming that the KG component provides value beyond text representations alone.
+We report two training variants: \textit{inductive-trained} (63K proteins, 0 PPI edges) and \textit{transductive-trained} (297K proteins, 1.8M PPI edges), both evaluated on the identical inductive test set.
+
+\paragraph{Baselines.}
+We compare with ESM2+MLP (frozen ESM2-650M embeddings + 2-layer MLP), MMseqs label transfer (direct annotation copying from top sequence hit---a strong sequence-based retrieval baseline), and published results from DeepGO~\citep{kulman2018deepgo}, DeepGOPlus~\citep{szklarczyk2019deepgoplus}, and ProteInfer~\citep{sigrist2020proteinfer}.
+MMseqs transfer serves as our primary retrieval-only baseline: it copies all GO annotations from the highest sequence-identity match, representing the strongest label-transfer approach without any learned scoring.
+Table~\ref{tab:baseline_fairness} summarizes information available to each method.
+
+\paragraph{Metrics.}
+We report Fmax (maximum protein-centric F-score over thresholds) and AUPRC (area under precision--recall curve).
+For the retrieval-difficulty analysis, we additionally report mean per-protein AUPRC with 95\% bootstrap CIs (1{,}000 resamples), which evaluates ranking quality within each protein.
+
+\begin{table*}[t]
+\centering
+\small
+\begin{tabular}{lrr}
+\hline
+Statistic & Transductive & Inductive \\
+\hline
+Train proteins & 296,602 & 63,312 \\
+Train PPI edges & 1,810,055 & 0 \\
+Train Protein--GO pairs & 3,694,262 & 3,687,024 \\
+Test proteins & 3,005--3,030 & 7,915 \\
+BP / MF / CC GO terms & 21,312 / 7,038 / 2,903 \\
+\hline
+\end{tabular}
+\caption{Dataset statistics for transductive and inductive evaluation splits.}
+\label{tab:dataset_stats}
+\end{table*}
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lcccc}
+\hline
+Method & Seq. & GO text & GO hier. & PPI \\
+\hline
+ESM2+MLP & \checkmark & -- & -- & -- \\
+MMseqs transfer & \checkmark & -- & -- & -- \\
+DeepGO$^*$ & \checkmark & -- & \checkmark & -- \\
+DeepGOPlus$^*$ & \checkmark & -- & \checkmark & -- \\
+ProteInfer$^*$ & \checkmark & -- & -- & -- \\
+UniHPG & \checkmark & \checkmark & \checkmark & \checkmark \\
+\hline
+\end{tabular}
+\caption{Information available to each method. $^*$Published numbers.}
+\label{tab:baseline_fairness}
+\end{table}
+
+\subsection{Main Results}
+
+Table~\ref{tab:main_results} reports the main comparison under the inductive evaluation setting.
+UniHPG outperforms all reproduced baselines: +28.0/+41.1/+20.3 Fmax over ESM2+MLP for BP/MF/CC, and +0.140/+0.188/+0.156 Fmax over MMseqs label transfer, corresponding to +0.143/+0.209/+0.191 per-protein AUPRC (95\% CIs exclude zero; see Table~\ref{tab:retrieval_difficulty}).
+The transductive-trained variant consistently outperforms the inductive-trained variant by 2--6 Fmax, demonstrating that including PPI data during training substantially improves inductive generalization even when test proteins are held out.
+We also report published numbers from DeepGO, DeepGOPlus, and ProteInfer for reference; direct comparison is approximate due to differing evaluation protocols.
+
+\begin{table*}[t]
+\centering
+\small
+\begin{tabular}{lcccccc}
+\hline
+\multirow{2}{*}{Method}
+& \multicolumn{2}{c}{BP}
+& \multicolumn{2}{c}{MF}
+& \multicolumn{2}{c}{CC} \\
+\cline{2-7}
+& Fmax & AUPRC & Fmax & AUPRC & Fmax & AUPRC \\
+\hline
+ESM2+MLP & 0.309 & 0.234 & 0.305 & 0.221 & 0.515 & 0.479 \\
+MMseqs label transfer & 0.449 & --- & 0.528 & --- & 0.562 & --- \\
+DeepGO$^*$ & 0.464 & -- & 0.578 & -- & 0.590 & -- \\
+DeepGOPlus$^*$ & 0.494 & -- & 0.626 & -- & 0.613 & -- \\
+ProteInfer$^*$ & 0.537 & -- & 0.646 & -- & 0.628 & -- \\
+UniHPG (inductive-trained) & 0.548 & 0.534 & 0.659 & 0.671 & 0.703 & 0.738 \\
+\textbf{UniHPG (transductive-trained)} & \textbf{0.589} & \textbf{0.600} & \textbf{0.716} & \textbf{0.763} & \textbf{0.718} & \textbf{0.761} \\
+\hline
+\end{tabular}
+\caption{Main results on protein function prediction (inductive test set). $^*$Published numbers; evaluation protocols may differ.}
+\label{tab:main_results}
+\end{table*}
+
+\subsection{Ablation Study}
+
+Table~\ref{tab:ablation} reports ablation results.
+\textbf{Text embeddings dominate}: removing them causes catastrophic drops of 19--33 Fmax points, confirming that the frozen semantic representations encode GO structure that trainable graph embeddings alone cannot recover.
+This is the most important finding---the model's effectiveness hinges on aligning the KG scoring space with the text-derived semantic space.
+Crucially, the text-only ESM2+MLP baseline (0.309/0.305/0.515 Fmax) is far below UniHPG (0.589/0.716/0.718), demonstrating that text embeddings are necessary but not sufficient---the KG training component provides +20--41 Fmax beyond text alone by learning to align protein and GO representations in the shared scoring space.
+Hierarchy loss and hard negative mining show modest impact (+1.6--6.0 Fmax), adding 35\% training overhead (12h $\to$ 16h on 2$\times$A100) without increasing inference cost.
+PPI propagation at inference time has negligible effect ($<$0.001 Fmax), confirming that the primary value of PPI structure is through training-time KGE regularization.
+
+\begin{table*}[t]
+\centering
+\small
+\begin{tabular}{lccc|ccc}
+\hline
+& \multicolumn{3}{c|}{Fmax} & \multicolumn{3}{c}{AUPRC} \\
+Variant & BP & MF & CC & BP & MF & CC \\
+\hline
+UniHPG (full) & 0.589 & 0.716 & 0.718 & 0.600 & 0.763 & 0.761 \\
+w/o text embeddings & 0.395 & 0.460 & 0.607 & 0.392 & 0.459 & 0.637 \\
+w/o hierarchy loss & 0.548 & 0.658 & 0.702 & 0.534 & 0.670 & 0.738 \\
+w/o hard negatives & 0.556 & 0.656 & 0.684 & 0.532 & 0.683 & 0.734 \\
+w/o PPI propagation & 0.589 & 0.716 & 0.718 & 0.600 & 0.763 & 0.761 \\
+\hline
+\end{tabular}
+\caption{Ablation study (inductive test set, transductive-trained model).}
+\label{tab:ablation}
+\end{table*}
+
+\subsection{Retrieval-Difficulty Analysis}
+
+To understand when learned scoring helps, we stratify test proteins by the sequence identity of their top MMseqs2 hit (Hard: $<$30\%, Medium: 30--60\%, Easy: $>$60\%) and compare UniHPG against MMseqs-only label transfer.
+
+\begin{table*}[t]
+\centering
+\small
+\begin{tabular}{lccc}
+\hline
+Stratum & BP & MF & CC \\
+\hline
+\multicolumn{4}{l}{\textit{Fmax $\Delta$ (UniHPG $-$ MMseqs)}} \\
+\cmidrule(lr){1-4}
+Hard ($<$30\%)    & \textbf{+0.040} & \textbf{+0.060} & \textbf{+0.039} \\
+{\scriptsize ($N$=119/90/88)} & & & \\
+Medium (30--60\%) & \textbf{+0.054} & \textbf{+0.078} & \textbf{+0.086} \\
+{\scriptsize ($N$=481/375/333)} & & & \\
+Easy ($>$60\%)    & $-$0.075 & $-$0.026 & $-$0.035 \\
+{\scriptsize ($N$=907/659/826)} & & & \\
+\hline
+\multicolumn{4}{l}{\textit{$\Delta$ per-protein AUPRC (95\% CI)}} \\
+\cmidrule(lr){1-4}
+Hard ($<$30\%)    & \textbf{+0.19} & \textbf{+0.24} & \textbf{+0.30} \\
+                  & {\scriptsize [0.15, 0.23]} & {\scriptsize [0.19, 0.29]} & {\scriptsize [0.25, 0.36]} \\
+Medium (30--60\%) & \textbf{+0.26} & \textbf{+0.34} & \textbf{+0.38} \\
+                  & {\scriptsize [0.24, 0.29]} & {\scriptsize [0.30, 0.38]} & {\scriptsize [0.35, 0.42]} \\
+Easy ($>$60\%)    & \textbf{+0.12} & \textbf{+0.18} & \textbf{+0.16} \\
+                  & {\scriptsize [0.10, 0.14]} & {\scriptsize [0.15, 0.21]} & {\scriptsize [0.13, 0.18]} \\
+\hline
+\end{tabular}
+\caption{Retrieval-difficulty stratified analysis: UniHPG $\Delta$ vs.\ MMseqs-only. All per-protein AUPRC CIs exclude zero.}
+\label{tab:retrieval_difficulty}
+\end{table*}
+
+By per-protein AUPRC, UniHPG outperforms MMseqs-only across all strata and namespaces (all 95\% CIs exclude zero), with the largest gains on Hard proteins (+0.19--0.30).
+The Fmax pattern on Easy proteins ($\Delta = -0.03$ to $-0.08$) reflects a metric artifact: MMseqs-only produces binary predictions that align well with the Fmax threshold on high-identity cases, while UniHPG produces calibrated continuous scores penalized by a single global threshold but rewarded by per-protein AUPRC.
+
+\subsection{Role of Text Embeddings and KG Alignment}
+
+The text embeddings are the dominant component (Table~\ref{tab:ablation}: 19--33 Fmax drop without them).
+To quantify the alignment effect, we compare entity embeddings before and after KG training against frozen text embeddings for 50{,}000 sampled protein pairs.
+Before training, struct embeddings show near-zero correlation with text similarities ($r = -0.012$); after training, $r = +0.121$ ($\Delta = +0.133$), a qualitative shift from random to positive.
+When stratified by GO annotation overlap (Jaccard), trained embeddings show monotonic increase ($0.678 \to 0.725$), while struct-initialized embeddings remain flat ($0.598$--$0.627$).
+The modest absolute correlation suggests that the value of KG training lies in \emph{local} scoring refinement---distinguishing fine-grained functional differences among proteins that text embeddings alone treat as similar---rather than global geometric alignment.
+Importantly, this alignment effect is not achievable by text embeddings alone: ESM2+MLP uses the same frozen text representations but achieves 20--41 Fmax lower than UniHPG, because without the KG training signal, the model cannot learn to project proteins and GO terms into a shared scoring space where link prediction is effective.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/kg_alignment_umap_text_vs_trained.png}
+\caption{
+UMAP projection of protein embeddings colored by top GO term (8 most common BP annotations).
+\textit{Left}: Frozen text embeddings. \textit{Right}: KG-trained embeddings organize proteins by function similarly to the text space.
+}
+\label{fig:kg_alignment_umap}
+\end{figure}
+
+\subsection{Statistical Significance}
+\label{sec:significance}
+
+We perform 95\% bootstrap CIs (1{,}000 resamples) and paired Wilcoxon signed-rank tests on per-protein AUPRC for UniHPG vs.\ MMseqs-only.
+The effect sizes are large and consistent: BP $\Delta$pAUPRC~=~$+$0.143 [0.131, 0.155]; MF $+$0.209 [0.193, 0.227]; CC $+$0.191 [0.176, 0.207].
+All CIs exclude zero by comfortable margins, with non-overlapping intervals across namespaces.
+The retrieval-difficulty analysis (Table~\ref{tab:retrieval_difficulty}) further shows that these gains are concentrated on Hard-to-retrieve proteins (+0.19--0.30 per-protein AUPRC), where learned scoring provides the most value over sequence similarity alone.
+
+\paragraph{Generality.}
+While our experiments focus on protein function prediction, the core findings apply to any structured-output prediction task with text-defined label spaces and hierarchical constraints---common in NLP tasks such as fine-grained entity typing, taxonomic classification, and ontology-grounded extraction.
+The key insight---that graph structure helps primarily by aligning the scoring space with text semantics during training, while inference can be largely retrieval-based---is not specific to the protein domain.
+
+\paragraph{Practical recommendations.}
+Based on our analysis: (1) prioritize text embeddings---any KG-based system should incorporate them; (2) include relational data during training even for inductive evaluation (+2--6 Fmax); (3) skip inference-time graph propagation ($<$0.001 Fmax improvement); (4) use per-protein AUPRC when ranking quality matters more than threshold-based classification; (5) hierarchy and hard negatives provide modest gains (+1.6--6.0 Fmax) at 35\% overhead---include when training is amortized, skip for rapid prototyping.

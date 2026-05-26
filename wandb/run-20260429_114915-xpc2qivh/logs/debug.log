@@ -1,0 +1,21 @@
+2026-04-29 11:49:15,175 INFO    MainThread:2816011 [wandb_setup.py:_flush():81] Current SDK version is 0.24.0
+2026-04-29 11:49:15,175 INFO    MainThread:2816011 [wandb_setup.py:_flush():81] Configure stats pid to 2816011
+2026-04-29 11:49:15,175 INFO    MainThread:2816011 [wandb_setup.py:_flush():81] Loading settings from environment variables
+2026-04-29 11:49:15,175 INFO    MainThread:2816011 [wandb_init.py:setup_run_log_directory():717] Logging user logs to /home/dataset-local/data_local/wengchuangchuang/LLaGO_EMNLP/wandb/run-20260429_114915-xpc2qivh/logs/debug.log
+2026-04-29 11:49:15,175 INFO    MainThread:2816011 [wandb_init.py:setup_run_log_directory():718] Logging internal logs to /home/dataset-local/data_local/wengchuangchuang/LLaGO_EMNLP/wandb/run-20260429_114915-xpc2qivh/logs/debug-internal.log
+2026-04-29 11:49:15,176 INFO    MainThread:2816011 [wandb_init.py:init():844] calling init triggers
+2026-04-29 11:49:15,176 INFO    MainThread:2816011 [wandb_init.py:init():849] wandb.init called with sweep_config: {}
+config: {'data_path': '/home/dataset-local/data_local/wengchuangchuang/LLaGO_EMNLP/data/ProteinGO_Real', 'dataset': 'ProteinGO_Real', 'log_file_path': './log_bce.txt', 'entity_struct_embeddings_path': '/home/dataset-local/data_local/wengchuangchuang/LLaGO_EMNLP/data/ProteinGO_Real/entity_struct_embeddings.npy', 'entity_struct_mask_path': '/home/dataset-local/data_local/wengchuangchuang/LLaGO_EMNLP/data/ProteinGO_Real/entity_struct_mask.npy', 'relation_id': 8, 'pos_weight': 100.0, 'lambda_reg': 0.1, 'lambda_hier': 0.1, 'hier_margin': 0.0, 'lambda_hard_neg': 0.05, 'hard_neg_topk': 64, 'hard_neg_mode': 'namespace', 'go_ancestor_path': '', 'go_namespace_map_path': '', 'train_file_name': 'inductive_train.tsv', 'valid_file_name': 'inductive_valid.tsv', 'namespace_split_mode': 'inductive', 'double_entity_embedding': False, 'double_relation_embedding': False, 'triple_relation_embedding': False, 'negative_sample_size': 128, 'hidden_dim': 1024, 'gamma': 12.0, 'negative_adversarial_sampling': False, 'adversarial_temperature': 1.0, 'batch_size': 256, 'regularization': 0.0, 'hake_p': 0.5, 'hake_m': 0.5, 'test_batch_size': 16, 'model': 'DistMult', 'distance_metric': 'cosine', 'rho': 0.6, 'zeta_2': 0.5, 'zeta_3': 1.8, 'text_dist_constraint': 'true', 'head_text_only_dropout': 0.0, 'bce_chunk_size': 4096, 'max_steps': 100000, 'warm_up_steps': None, 'save_checkpoint_steps': 10000, 'log_steps': 100, 'valid_steps': 10000, 'valid_eval_batch_size': 4, 'cuda': True, 'uni_weight': False, 'learning_rate': 0.0001, 'cpu_num': 16, 'init_checkpoint': '', 'save_path': 'outputs/train_runs/full', 'nentity': 0, 'nrelation': 0, 'do_train': True, 'do_valid': True, 'do_test': False, '_wandb': {}}
+2026-04-29 11:49:15,176 INFO    MainThread:2816011 [wandb_init.py:init():892] starting backend
+2026-04-29 11:49:15,448 INFO    MainThread:2816011 [wandb_init.py:init():895] sending inform_init request
+2026-04-29 11:49:15,455 INFO    MainThread:2816011 [wandb_init.py:init():903] backend started and connected
+2026-04-29 11:49:15,467 INFO    MainThread:2816011 [wandb_init.py:init():973] updated telemetry
+2026-04-29 11:49:15,479 INFO    MainThread:2816011 [wandb_init.py:init():997] communicating run to backend with 90.0 second timeout
+2026-04-29 11:49:18,096 INFO    MainThread:2816011 [wandb_init.py:init():1044] starting run threads in backend
+2026-04-29 11:49:18,202 INFO    MainThread:2816011 [wandb_run.py:_console_start():2529] atexit reg
+2026-04-29 11:49:18,202 INFO    MainThread:2816011 [wandb_run.py:_redirect():2377] redirect: wrap_raw
+2026-04-29 11:49:18,202 INFO    MainThread:2816011 [wandb_run.py:_redirect():2446] Wrapping output streams.
+2026-04-29 11:49:18,203 INFO    MainThread:2816011 [wandb_run.py:_redirect():2469] Redirects installed.
+2026-04-29 11:49:18,207 INFO    MainThread:2816011 [wandb_init.py:init():1084] run started, returning control to user process
+2026-04-29 11:49:34,974 INFO    wandb-AsyncioManager-main:2816011 [service_client.py:_forward_responses():80] Reached EOF.
+2026-04-29 11:49:34,974 INFO    wandb-AsyncioManager-main:2816011 [mailbox.py:close():137] Closing mailbox, abandoning 1 handles.

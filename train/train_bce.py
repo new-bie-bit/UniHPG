@@ -35,7 +35,7 @@ def construct_args():
     返回：
         args：解析后的参数对象
     """
-    parser = argparse.ArgumentParser(description='LLaDR BCE Training')
+    parser = argparse.ArgumentParser(description='UniHPG BCE Training')
     # 数据集路径
     parser.add_argument('--data_path', type=str, default='/data0/wengcchuang/LLaGO/data', help='数据集路径')
     parser.add_argument('--dataset', type=str, default='ProteinGO_Real', help='数据集名称')
@@ -83,6 +83,7 @@ def construct_args():
     parser.add_argument('--zeta_3', type=float, default=1.8, help='zeta_3超参数')
     parser.add_argument('--text_dist_constraint', type=str, default="true", help='是否使用文本距离约束')
     parser.add_argument('--head_text_only_dropout', type=float, default=0.0, help='BCE分支中将部分head替换为text-only表示的概率（用于适配图外仅text推理）')
+    parser.add_argument('--lambda_head_text_align', type=float, default=0.0, help='BCE分支中对齐head的融合表示与text表示的损失权重（cosine）')
     parser.add_argument('--bce_chunk_size', type=int, default=4096, help='BCE分支对全体entity打分时的chunk大小（避免显存爆炸）')
     
     # 训练设置
@@ -252,6 +253,38 @@ def evaluate_bce_split(model, triples, args, namespace_to_entity_ids):
         metrics[f"valid_{short_name}_auprc"] = ns_auprc
     return metrics
 
+
+def _summarize_bce_triples(triples, relation_id, tail_to_namespace=None):
+    pos = [(h, t) for h, r, t in triples if r == relation_id]
+    if not pos:
+        return {
+            "num_pos": 0,
+            "num_proteins": 0,
+            "num_go_terms": 0,
+            "avg_labels_per_protein": 0.0,
+            "ns_num_pos": {},
+        }
+    heads = [h for h, _ in pos]
+    tails = [t for _, t in pos]
+    unique_heads = set(heads)
+    unique_tails = set(tails)
+    ns_counts = {}
+    if tail_to_namespace:
+        for _, t in pos:
+            ns = tail_to_namespace.get(int(t))
+            if ns is None:
+                continue
+            ns_counts[ns] = ns_counts.get(ns, 0) + 1
+    return {
+        "num_pos": len(pos),
+        "num_proteins": len(unique_heads),
+        "num_go_terms": len(unique_tails),
+        "avg_labels_per_protein": float(len(pos)) / max(1, len(unique_heads)),
+        "ns_num_pos": ns_counts,
+        "protein_ids": unique_heads,
+        "go_ids": unique_tails,
+    }
+
 def one_shot_iterator(dataloader):
     """
     将PyTorch数据加载器转换为Python迭代器。
@@ -296,9 +329,13 @@ def main(args):
         device = torch.device("cuda" if args.cuda else "cpu")  # 如果不使用分布式训练，直接选择CUDA或CPU
 
     # Step 3: 初始化WandB（仅在rank 0上初始化，避免多个进程同时初始化WandB）
+    use_wandb = False
     if not is_ddp or local_rank == 0:
-        os.environ["WANDB_API_KEY"] = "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"
-        wandb.init(project="LLaGO", config=args, name=f"BCE-{args.model}-{args.lambda_reg}")
+        try:
+            wandb.init(project="LLaGO", config=args, name=f"BCE-{args.model}-{args.lambda_reg}--{args.namespace_split_mode}")
+            use_wandb = True
+        except Exception as e:
+            print(f"wandb.init failed, continue without wandb: {e}")
         if not os.path.exists(args.save_path):
             os.makedirs(args.save_path)  # 创建保存模型的目录
     
@@ -373,6 +410,35 @@ def main(args):
             int(args.go_entity_mask.sum().item()),
             len(args.namespace_to_entity_ids),
         )
+
+        tail_to_ns = {}
+        for ns, entity_ids in args.namespace_to_entity_ids.items():
+            for eid in entity_ids:
+                tail_to_ns[int(eid)] = ns
+
+        train_stats = _summarize_bce_triples(train_triples, args.relation_id, tail_to_ns)
+        valid_stats = _summarize_bce_triples(valid_triples, args.relation_id, tail_to_ns) if valid_triples else {}
+        train_proteins = train_stats.pop("protein_ids", set())
+        train_gos = train_stats.pop("go_ids", set())
+        valid_proteins = valid_stats.pop("protein_ids", set()) if valid_stats else set()
+        valid_gos = valid_stats.pop("go_ids", set()) if valid_stats else set()
+        overlap_protein = len(train_proteins & valid_proteins) if valid_stats else 0
+        overlap_go = len(train_gos & valid_gos) if valid_stats else 0
+
+        logging.info(
+            "Split summary: mode=%s, train=%s, valid=%s",
+            args.namespace_split_mode,
+            args.train_file_name,
+            args.valid_file_name,
+        )
+        logging.info("Train has_function summary: %s", train_stats)
+        if valid_stats:
+            logging.info("Valid has_function summary: %s", valid_stats)
+            logging.info(
+                "Train/valid overlap: proteins=%d, go_terms=%d",
+                overlap_protein,
+                overlap_go,
+            )
     
     # Step 7: 创建模型，使用不同的嵌入和超参数初始化
     entity_text_embeddings = read_entity_initial_embedding(args)
@@ -402,7 +468,7 @@ def main(args):
             logging.info(f"Loaded struct embeddings: {entity_struct_embeddings_path} (mask_true={mask_cnt})")
 
     # Step 8: 创建模型实例并将其移动到设备上
-    model = LLaDR(
+    model = UniHPG(
         base_model=args.model,
         nentity=args.nentity,
         nrelation=args.nrelation,
@@ -480,6 +546,8 @@ def main(args):
     if not is_ddp or local_rank == 0:
         logging.info("开始训练 BCE...")
     training_logs = []
+    best_valid_metric = None
+    best_valid_step = None
     
     for step in range(init_step, args.max_steps):
         # Step 14: 更新epoch并进行分布式采样器的epoch设置
@@ -508,7 +576,8 @@ def main(args):
             
             if not is_ddp or local_rank == 0:
                 logging.info(f"Step {step}: {metrics}")
-                wandb.log(metrics, step=step)
+                if use_wandb:
+                    wandb.log(metrics, step=step)
             training_logs = []
             
         # Step 17: 每save_checkpoint_steps步保存一次模型检查点
@@ -535,7 +604,36 @@ def main(args):
             valid_metrics = evaluate_bce_split(model, valid_triples, args, args.namespace_to_entity_ids)
             if valid_metrics:
                 logging.info(f"Validation Step {step}: {valid_metrics}")
-                wandb.log(valid_metrics, step=step)
+                if use_wandb:
+                    wandb.log(valid_metrics, step=step)
+
+                metric_key = "valid_auprc_micro" if "valid_auprc_micro" in valid_metrics else "valid_fmax_micro"
+                current = float(valid_metrics.get(metric_key, 0.0))
+                if best_valid_metric is None or current > best_valid_metric:
+                    best_valid_metric = current
+                    best_valid_step = step
+                    best_dir = os.path.join(args.save_path, "best_checkpoint")
+                    os.makedirs(best_dir, exist_ok=True)
+                    old_save_path = args.save_path
+                    try:
+                        args.save_path = best_dir
+                        save_variable_list = {
+                            'step': step,
+                            'best_metric_key': metric_key,
+                            'best_metric_value': best_valid_metric,
+                            'current_learning_rate': args.learning_rate,
+                            'warm_up_steps': args.warm_up_steps
+                        }
+                        model_to_save = model.module if is_ddp else model
+                        save_model(model_to_save, optimizer, save_variable_list, args)
+                    finally:
+                        args.save_path = old_save_path
+                    logging.info(
+                        "Saved best checkpoint: step=%d, %s=%.6f",
+                        int(best_valid_step),
+                        metric_key,
+                        float(best_valid_metric),
+                    )
     
     # Step 18: 训练结束后销毁分布式进程组
     if is_ddp and dist.is_initialized():

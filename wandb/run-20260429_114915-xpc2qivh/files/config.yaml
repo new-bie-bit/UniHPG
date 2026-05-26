@@ -1,0 +1,219 @@
+_wandb:
+    value:
+        cli_version: 0.24.0
+        e:
+            jcjxld0b7zd2lnnsdh4j7m54kxph9pk4:
+                args:
+                    - --data_path
+                    - /home/dataset-local/data_local/wengchuangchuang/LLaGO_EMNLP/data
+                    - --dataset
+                    - ProteinGO_Real
+                    - --model
+                    - DistMult
+                    - --hidden_dim
+                    - "1024"
+                    - --entity_struct_embeddings_path
+                    - /home/dataset-local/data_local/wengchuangchuang/LLaGO_EMNLP/data/ProteinGO_Real/entity_struct_embeddings.npy
+                    - --entity_struct_mask_path
+                    - /home/dataset-local/data_local/wengchuangchuang/LLaGO_EMNLP/data/ProteinGO_Real/entity_struct_mask.npy
+                    - --pos_weight
+                    - "100"
+                    - --lambda_reg
+                    - "0.1"
+                    - --batch_size
+                    - "512"
+                    - --learning_rate
+                    - "1e-4"
+                    - --max_steps
+                    - "100000"
+                    - --log_steps
+                    - "100"
+                    - --valid_steps
+                    - "10000"
+                    - --save_checkpoint_steps
+                    - "10000"
+                    - --save_path
+                    - outputs/train_runs/full
+                    - --do_valid
+                    - --namespace_split_mode
+                    - inductive
+                    - --train_file_name
+                    - inductive_train.tsv
+                    - --valid_file_name
+                    - inductive_valid.tsv
+                    - --lambda_hier
+                    - "0.1"
+                    - --hier_margin
+                    - "0.0"
+                    - --lambda_hard_neg
+                    - "0.05"
+                    - --hard_neg_topk
+                    - "64"
+                    - --hard_neg_mode
+                    - namespace
+                codePath: train/train_bce.py
+                codePathLocal: train/train_bce.py
+                cpu_count: 64
+                cpu_count_logical: 128
+                cudaVersion: "13.0"
+                disk:
+                    /:
+                        total: "53687091200"
+                        used: "38221717504"
+                email: wenglin0033@gmail.com
+                executable: /opt/conda/envs/PyG/bin/python
+                git:
+                    commit: 66651089feae2f7ffa067d056669a2d0f9a8c794
+                    remote: git@github.com:new-bie-bit/UniHPG.git
+                gpu: NVIDIA A100-SXM4-80GB
+                gpu_count: 2
+                gpu_nvidia:
+                    - architecture: Ampere
+                      cudaCores: 6912
+                      memoryTotal: "85899345920"
+                      name: NVIDIA A100-SXM4-80GB
+                      uuid: GPU-a6f2b8aa-463e-53f2-f86b-01ca62e24fa0
+                    - architecture: Ampere
+                      cudaCores: 6912
+                      memoryTotal: "85899345920"
+                      name: NVIDIA A100-SXM4-80GB
+                      uuid: GPU-004bf5fb-95e1-65fb-8bb1-a9fac0f2cdb7
+                host: ide-fbc0112d8b1642be8e1647614c5e28ce-0d9065
+                memory:
+                    total: "1081291259904"
+                os: Linux-5.10.0-136.12.0.86.oe2203sp1.x86_64-x86_64-with-glibc2.31
+                program: /home/dataset-local/data_local/wengchuangchuang/LLaGO_EMNLP/train/train_bce.py
+                python: CPython 3.10.19
+                root: /home/dataset-local/data_local/wengchuangchuang/LLaGO_EMNLP
+                startedAt: "2026-04-29T03:49:15.174361Z"
+                writerId: jcjxld0b7zd2lnnsdh4j7m54kxph9pk4
+        m: []
+        python_version: 3.10.19
+        t:
+            "1":
+                - 1
+                - 5
+                - 53
+            "2":
+                - 1
+                - 5
+                - 53
+            "3":
+                - 13
+                - 16
+            "4": 3.10.19
+            "5": 0.24.0
+            "12": 0.24.0
+            "13": linux-x86_64
+adversarial_temperature:
+    value: 1
+batch_size:
+    value: 256
+bce_chunk_size:
+    value: 4096
+cpu_num:
+    value: 16
+cuda:
+    value: true
+data_path:
+    value: /home/dataset-local/data_local/wengchuangchuang/LLaGO_EMNLP/data/ProteinGO_Real
+dataset:
+    value: ProteinGO_Real
+distance_metric:
+    value: cosine
+do_test:
+    value: false
+do_train:
+    value: true
+do_valid:
+    value: true
+double_entity_embedding:
+    value: false
+double_relation_embedding:
+    value: false
+entity_struct_embeddings_path:
+    value: /home/dataset-local/data_local/wengchuangchuang/LLaGO_EMNLP/data/ProteinGO_Real/entity_struct_embeddings.npy
+entity_struct_mask_path:
+    value: /home/dataset-local/data_local/wengchuangchuang/LLaGO_EMNLP/data/ProteinGO_Real/entity_struct_mask.npy
+gamma:
+    value: 12
+go_ancestor_path:
+    value: ""
+go_namespace_map_path:
+    value: ""
+hake_m:
+    value: 0.5
+hake_p:
+    value: 0.5
+hard_neg_mode:
+    value: namespace
+hard_neg_topk:
+    value: 64
+head_text_only_dropout:
+    value: 0
+hidden_dim:
+    value: 1024
+hier_margin:
+    value: 0
+init_checkpoint:
+    value: ""
+lambda_hard_neg:
+    value: 0.05
+lambda_hier:
+    value: 0.1
+lambda_reg:
+    value: 0.1
+learning_rate:
+    value: 0.0001
+log_file_path:
+    value: ./log_bce.txt
+log_steps:
+    value: 100
+max_steps:
+    value: 100000
+model:
+    value: DistMult
+namespace_split_mode:
+    value: inductive
+negative_adversarial_sampling:
+    value: false
+negative_sample_size:
+    value: 128
+nentity:
+    value: 0
+nrelation:
+    value: 0
+pos_weight:
+    value: 100
+regularization:
+    value: 0
+relation_id:
+    value: 8
+rho:
+    value: 0.6
+save_checkpoint_steps:
+    value: 10000
+save_path:
+    value: outputs/train_runs/full
+test_batch_size:
+    value: 16
+text_dist_constraint:
+    value: "true"
+train_file_name:
+    value: inductive_train.tsv
+triple_relation_embedding:
+    value: false
+uni_weight:
+    value: false
+valid_eval_batch_size:
+    value: 4
+valid_file_name:
+    value: inductive_valid.tsv
+valid_steps:
+    value: 10000
+warm_up_steps:
+    value: null
+zeta_2:
+    value: 0.5
+zeta_3:
+    value: 1.8

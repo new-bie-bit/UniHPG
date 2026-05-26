@@ -1,0 +1,33 @@
+2026-04-29 11:57:19,548 INFO     #entity: 350393, #relation: 9
+2026-04-29 11:57:23,736 INFO     BCE Triples (Protein-GO): 3687024
+2026-04-29 11:57:23,738 INFO     Reg Triples (PPI/Ontology): 87251
+2026-04-29 11:57:24,469 INFO     Loaded GO hierarchy assets: child_parent_pairs=377362, go_entities=31253, namespaces=3
+Found entity embedding file: /home/dataset-local/data_local/wengchuangchuang/LLaGO_EMNLP/data/ProteinGO_Real/entity_text_embeddings_swissprot_exp.npy
+2026-04-29 11:57:30,506 INFO     Loaded struct embeddings: /home/dataset-local/data_local/wengchuangchuang/LLaGO_EMNLP/data/ProteinGO_Real/entity_struct_embeddings.npy (mask_true=79141)
+2026-04-29 11:57:37,678 INFO     开始训练 BCE...
+2026-04-29 11:57:40,113 INFO     Step 0: {'loss': 0.8171321153640747, 'loss_bce': 0.7052609920501709, 'loss_reg': 0.772102952003479, 'loss_hier': 1.7802822185331024e-06, 'loss_hard_neg': 0.6932122111320496}
+2026-04-29 11:58:03,998 INFO     Step 100: {'loss': 0.815757212638855, 'loss_bce': 0.7044778323173523, 'loss_reg': 0.7662414360046387, 'loss_hier': 1.2373599031434424e-06, 'loss_hard_neg': 0.6931021744012833}
+2026-04-29 11:58:29,129 INFO     Step 200: {'loss': 0.8145203930139542, 'loss_bce': 0.704242672920227, 'loss_reg': 0.7563288813829422, 'loss_hier': 2.459173990700947e-06, 'loss_hard_neg': 0.6928917843103409}
+2026-04-29 11:58:53,751 INFO     Step 300: {'loss': 0.8135142683982849, 'loss_bce': 0.7040326434373856, 'loss_reg': 0.7484783285856247, 'loss_hier': 3.421449350753392e-06, 'loss_hard_neg': 0.6926688051223755}
+2026-04-29 11:59:19,832 INFO     Step 400: {'loss': 0.8124475127458572, 'loss_bce': 0.7038820207118988, 'loss_reg': 0.7394378024339676, 'loss_hier': 3.4740853698167482e-06, 'loss_hard_neg': 0.6924270880222321}
+2026-04-29 11:59:45,630 INFO     Step 500: {'loss': 0.8113253784179687, 'loss_bce': 0.7034240657091141, 'loss_reg': 0.7329385364055634, 'loss_hier': 3.3146876148748563e-06, 'loss_hard_neg': 0.6921422398090362}
+2026-04-29 12:00:10,643 INFO     Step 600: {'loss': 0.8105217444896698, 'loss_bce': 0.7030734115839005, 'loss_reg': 0.7285495775938035, 'loss_hier': 3.108343835265259e-06, 'loss_hard_neg': 0.6918615460395813}
+2026-04-29 12:00:36,549 INFO     Step 700: {'loss': 0.8096125108003617, 'loss_bce': 0.7026082748174667, 'loss_reg': 0.7242915219068528, 'loss_hier': 2.8940654328835082e-06, 'loss_hard_neg': 0.6914956504106522}
+2026-04-29 12:01:01,932 INFO     Step 800: {'loss': 0.8085149955749512, 'loss_bce': 0.7021644842624665, 'loss_reg': 0.7179334223270416, 'loss_hier': 2.7462596608529567e-06, 'loss_hard_neg': 0.6911373949050903}
+2026-04-29 12:01:28,537 INFO     Step 900: {'loss': 0.8076238322257996, 'loss_bce': 0.7015126997232437, 'loss_reg': 0.7157380318641663, 'loss_hier': 2.647470441843325e-06, 'loss_hard_neg': 0.6907415652275085}
+Traceback (most recent call last):
+  File "/home/dataset-local/data_local/wengchuangchuang/LLaGO_EMNLP/train/train_bce.py", line 546, in <module>
+    main(args)
+  File "/home/dataset-local/data_local/wengchuangchuang/LLaGO_EMNLP/train/train_bce.py", line 493, in main
+    batch_reg = next(iter_reg)
+  File "/home/dataset-local/data_local/wengchuangchuang/LLaGO_EMNLP/train/dataloader.py", line 327, in __next__
+    def __next__(self):
+KeyboardInterrupt
+[rank0]: Traceback (most recent call last):
+[rank0]:   File "/home/dataset-local/data_local/wengchuangchuang/LLaGO_EMNLP/train/train_bce.py", line 546, in <module>
+[rank0]:     main(args)
+[rank0]:   File "/home/dataset-local/data_local/wengchuangchuang/LLaGO_EMNLP/train/train_bce.py", line 493, in main
+[rank0]:     batch_reg = next(iter_reg)
+[rank0]:   File "/home/dataset-local/data_local/wengchuangchuang/LLaGO_EMNLP/train/dataloader.py", line 327, in __next__
+[rank0]:     def __next__(self):
+[rank0]: KeyboardInterrupt

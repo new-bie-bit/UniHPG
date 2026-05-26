@@ -151,7 +151,7 @@ def _split_inductive(triples, train_ratio, valid_ratio, test_ratio, random_state
 def process_data(input_file, output_dir, train_ratio=0.8, valid_ratio=0.1, test_ratio=0.1,
                  split_mode="both", random_state=42):
     """
-    功能：将一个包含所有三元组的 TSV 文件，处理成 LLaDR 常用的数据格式：
+    功能：将一个包含所有三元组的 TSV 文件，处理成 UniHPG 常用的数据格式：
     - entities.dict / relations.dict（实体/关系到ID的映射）
     - train.tsv / valid.tsv / test.tsv（训练/验证/测试三元组）
     - entity_init_embeddings.npy（实体初始 embedding，这里用随机噪声占位）
@@ -297,7 +297,7 @@ def process_data(input_file, output_dir, train_ratio=0.8, valid_ratio=0.1, test_
     # # =========================
     # # Step 6: 生成“占位用”的实体初始向量（随机噪声）
     # # =========================
-    # # 说明：LLaDR/LLaGO 这类方法通常希望 entity_init_embeddings.npy 是“有语义的向量”，
+    # # 说明：UniHPG/LLaGO 这类方法通常希望 entity_init_embeddings.npy 是“有语义的向量”，
     # # 例如用 LLM embedding 或 domain embedding 生成。
     # # 这里为了跑通流程，先生成随机噪声作为 dummy embedding。
     # print("Generating dummy entity embeddings (Random Noise)...")
@@ -314,7 +314,7 @@ if __name__ == "__main__":
     # =========================
     # Step 7: 解析命令行参数
     # =========================
-    parser = argparse.ArgumentParser(description="Prepare custom dataset for LLaDR")
+    parser = argparse.ArgumentParser(description="Prepare custom dataset for UniHPG")
 
     parser.add_argument(
         "--input_file",

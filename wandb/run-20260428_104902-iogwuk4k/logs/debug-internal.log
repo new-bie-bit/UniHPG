@@ -1,0 +1,18 @@
+{"time":"2026-04-28T10:49:03.278554651+08:00","level":"INFO","msg":"stream: starting","core version":"0.24.0"}
+{"time":"2026-04-28T10:49:04.160743192+08:00","level":"INFO","msg":"stream: created new stream","id":"iogwuk4k"}
+{"time":"2026-04-28T10:49:04.160894997+08:00","level":"INFO","msg":"stream: started","id":"iogwuk4k"}
+{"time":"2026-04-28T10:49:04.160892586+08:00","level":"INFO","msg":"handler: started","stream_id":"iogwuk4k"}
+{"time":"2026-04-28T10:49:04.160927729+08:00","level":"INFO","msg":"sender: started","stream_id":"iogwuk4k"}
+{"time":"2026-04-28T10:49:04.16092853+08:00","level":"INFO","msg":"writer: started","stream_id":"iogwuk4k"}
+{"time":"2026-04-28T16:26:58.434523204+08:00","level":"INFO","msg":"api: retrying HTTP error","status":500,"url":"https://api.wandb.ai/files/wenglin0033-/LLaGO/iogwuk4k/file_stream","body":"{\"error\":\"context deadline exceeded\"}"}
+{"time":"2026-04-28T18:31:05.102559155+08:00","level":"INFO","msg":"api: retrying error","error":"Post \"https://api.wandb.ai/files/wenglin0033-/LLaGO/iogwuk4k/file_stream\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"}
+{"time":"2026-04-28T18:34:07.241372402+08:00","level":"INFO","msg":"api: retrying error","error":"Post \"https://api.wandb.ai/files/wenglin0033-/LLaGO/iogwuk4k/file_stream\": context deadline exceeded"}
+{"time":"2026-04-28T18:37:11.693792851+08:00","level":"INFO","msg":"api: retrying error","error":"Post \"https://api.wandb.ai/files/wenglin0033-/LLaGO/iogwuk4k/file_stream\": context deadline exceeded"}
+{"time":"2026-04-28T18:40:20.506961731+08:00","level":"INFO","msg":"api: retrying error","error":"Post \"https://api.wandb.ai/files/wenglin0033-/LLaGO/iogwuk4k/file_stream\": net/http: request canceled (Client.Timeout exceeded while awaiting headers)"}
+{"time":"2026-04-28T18:43:36.545423246+08:00","level":"INFO","msg":"api: retrying error","error":"Post \"https://api.wandb.ai/files/wenglin0033-/LLaGO/iogwuk4k/file_stream\": context deadline exceeded"}
+{"time":"2026-04-28T18:44:20.868952972+08:00","level":"INFO","msg":"api: retrying error","error":"Post \"https://api.wandb.ai/files/wenglin0033-/LLaGO/iogwuk4k/file_stream\": unexpected EOF"}
+{"time":"2026-04-28T22:41:09.158959938+08:00","level":"INFO","msg":"stream: closing","id":"iogwuk4k"}
+{"time":"2026-04-28T22:41:16.257055884+08:00","level":"INFO","msg":"fileTransfer: Close: file transfer manager closed"}
+{"time":"2026-04-28T22:41:17.283370412+08:00","level":"INFO","msg":"handler: closed","stream_id":"iogwuk4k"}
+{"time":"2026-04-28T22:41:17.283502185+08:00","level":"INFO","msg":"sender: closed","stream_id":"iogwuk4k"}
+{"time":"2026-04-28T22:41:17.283521155+08:00","level":"INFO","msg":"stream: closed","id":"iogwuk4k"}

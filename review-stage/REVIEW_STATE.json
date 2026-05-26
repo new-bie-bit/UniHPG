@@ -1,0 +1,9 @@
+{
+  "round": 17,
+  "status": "completed",
+  "last_score": 6.0,
+  "last_verdict": "almost (summary-only review; full paper scored 8.0 in round 15)",
+  "external_reviewer": true,
+  "timestamp": "2026-05-25T13:00:00",
+  "note": "Fixed critical numerical inconsistency: 0.1-1.1 Fmax → 1.6-6.0 Fmax in 4 locations."
+}

@@ -1,0 +1,17 @@
+{
+  "firstStartTime": "2026-05-14T13:53:41.365Z",
+  "opusProMigrationComplete": true,
+  "sonnet1m45MigrationComplete": true,
+  "migrationVersion": 11,
+  "mcpServers": {
+    "psymem": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "/home/dataset-assist-0/datafile/wengcchuang/Paper/LLaGO_EMNLP/PsyMem/dist/index.js"
+      ],
+      "env": {}
+    }
+  },
+  "userID": "487a499d5ba7a50db65b4c6895ff00ff8dc14f8ecd34db57399640222f75161e"
+}

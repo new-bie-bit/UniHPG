@@ -1,0 +1,14 @@
+{
+  "createdb_cmd": [
+    "mmseqs",
+    "createdb",
+    "data/origin/train_data.fasta",
+    "/home/dataset-local/data_local/wengchuangchuang/LLaGO_EMNLP/mmseqs/db/target_train_data.fasta_d49ec7eba7723cb6/targetDB",
+    "-v",
+    "0"
+  ],
+  "fasta_path": "data/origin/train_data.fasta",
+  "fasta_sha256": "d49ec7eba7723cb62146c1c683fbb745e442371f197f4266aa359638c2fa3381",
+  "mmseqs_bin": "mmseqs",
+  "mmseqs_version": "8cc5ce367b5638c4306c2d7cfc652dd099a4643f"
+}

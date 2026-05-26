@@ -1,0 +1,9 @@
+\begin{abstract}
+Text-defined label spaces are increasingly common in structured-output prediction, but it remains unclear when graph structure adds value beyond powerful frozen text and sequence embeddings.
+We study this question through protein function prediction with Gene Ontology (GO) annotations---a natural testbed combining a 30,000-term hierarchical label space, multi-label associations, and inductive generalization to unseen entities.
+We present UniHPG, a text-enhanced knowledge graph completion framework that formulates structured-output prediction as link prediction, using the same scoring function for training, transductive inference, and inductive inference.
+UniHPG combines frozen text-derived embeddings from language models with trainable graph embeddings, and grounds unseen entities through anchor-based retrieval mapped into the shared scoring space.
+Experiments across three GO namespaces demonstrate that UniHPG outperforms sequence-only baselines by 20--41 Fmax points.
+A retrieval-difficulty-stratified analysis with bootstrap confidence intervals reveals that: (1) frozen text embeddings are the dominant performance driver (19--33 Fmax drop without them); (2) knowledge graph training aligns the scoring space with pre-existing text semantics (+0.133 text-similarity correlation), with the largest gains on hard-to-retrieve entities (+0.12--0.38 per-protein AUPRC); and (3) inference-time graph propagation contributes negligibly ($<$0.001 Fmax).
+These findings suggest that for text-defined structured-output prediction, graph structure helps primarily during training by aligning instance representations with a text-semantic label space, while inference can be largely retrieval-based.
+\end{abstract}

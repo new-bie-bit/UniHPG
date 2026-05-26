@@ -1,0 +1,25 @@
+\section{Introduction}
+
+Text-defined label spaces are increasingly common in structured-output prediction, arising in tasks such as fine-grained entity typing~\citep{choi2018ultra}, taxonomic text classification~\citep{kowsari2019hdlt}, and ontology-grounded information extraction~\citep{lin2020sequence}.
+A common setting is \emph{multi-label classification} where labels are not independent but related through a directed acyclic graph (DAG), requiring predictions to be consistent with hierarchical constraints---known in ontology-based domains as the \emph{true-path rule}.
+Meanwhile, knowledge graph completion methods~\citep{bordes2013translating, yang2015distmult} have shown that learning shared latent spaces for entities and relations enables link prediction over structured knowledge, but these methods are inherently transductive: they require learned embeddings for entities observed during training and struggle with unseen entities.
+
+A central question in this setting is: \emph{when does graph structure add value beyond powerful frozen text and sequence embeddings?}
+Large language models now produce high-quality semantic representations from entity names and descriptions alone, and retrieval-augmented methods~\citep{lewis2020retrieval} can ground predictions on similar labeled instances without any graph reasoning.
+If text-derived embeddings already capture the label semantics, the marginal contribution of relational structure---and whether that contribution operates at training time, inference time, or both---remains poorly understood.
+
+We study this question through protein function prediction with Gene Ontology (GO) annotations---a natural testbed combining a 30,000-term hierarchical label space, multi-label associations, and inductive generalization to unseen entities.
+We frame this as an instance of the broader NLP problem of \emph{structured-output link prediction with inductive grounding}, where the entity space (proteins and GO terms), the relation space (functional associations, ontology hierarchy, protein interactions), and the evidence (sequence similarity, text semantics, graph structure) must be unified under a single scoring mechanism.
+We present UniHPG, a text-enhanced knowledge graph completion framework that adapts the LLaDR paradigm~\citep{xiang2025lladr}---injecting LLM-derived text representations into knowledge graph embeddings---to protein function prediction.
+UniHPG formulates this problem as link prediction, using the same scoring function for training, transductive inference, and inductive inference.
+It combines frozen text-derived embeddings from language models with trainable graph embeddings, and grounds unseen entities through anchor-based retrieval mapped into the shared scoring space.
+
+Our contributions are empirical findings rather than architectural novelty:
+\begin{itemize}
+    \item \textbf{Frozen text embeddings are the dominant performance driver.} Removing them causes 19--33 Fmax drops, confirming that the model's effectiveness hinges on aligning the KG scoring space with pre-existing text semantics rather than learning semantics from graph structure alone (Section~\ref{sec:experiments}).
+    \item \textbf{Graph structure helps primarily at training time.} KG training aligns the scoring space with text semantics (+0.133 text-similarity correlation), with the largest gains on hard-to-retrieve entities (+0.12--0.38 per-protein AUPRC). Inference-time graph propagation contributes negligibly ($<$0.001 Fmax) (Section~\ref{sec:experiments}).
+    \item \textbf{Anchor-based retrieval unifies transductive and inductive prediction.} By grounding unseen entities through multi-source similarity mapped into the shared scoring space---analogous to retrieval-augmented generation but for structured prediction---the same scoring function handles both settings without separate heads (Section~\ref{sec:method}).
+\end{itemize}
+
+We evaluate UniHPG on protein function prediction benchmarks across three GO namespaces (biological process, molecular function, cellular component), demonstrating that the unified scoring framework outperforms both sequence-only baselines (+20--41 Fmax) and retrieval-only label transfer (+0.14--0.19 Fmax), with effect sizes of +0.12--0.38 per-protein AUPRC and 95\% bootstrap CIs excluding zero across all settings (Section~\ref{sec:significance}).
+The core finding---that graph structure helps primarily during training by aligning instance representations with a text-semantic label space, while inference can be largely retrieval-based---is applicable beyond protein biology to any domain with hierarchical label spaces and entity-level text descriptions.

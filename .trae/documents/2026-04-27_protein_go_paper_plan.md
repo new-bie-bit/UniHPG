@@ -22,6 +22,97 @@
 
 > 一个面向 Protein-GO 预测的统一多模态框架：训练时做层级约束的多标签 KG 学习，推理时做检索增强的局部图传播，从而同时提升 transductive 与 inductive 性能。
 
+## Execution Tracker
+
+这部分用于持续对齐“计划 -> 实现 -> 验证”三件事。后续每完成一个关键步骤，都在本表中更新状态、输出物和验证结果。
+
+| ID | 事项 | 当前状态 | 代码/脚本 | 结果/验证 |
+| --- | --- | --- | --- | --- |
+| T1 | 修正 inductive 评测所用 `dataset_pkl` | 已完成 | `evalute/run_eval_paper.sh` | `inductive_*` 已切到 `dataset_state_ind_dict.pkl` |
+| T2 | 让 `inductive_mmseqs` 复用预计算 MMseqs TSV | 已完成 | `evalute/evaluate_fmax_bce_HGAT.py` | 已自动识别 `mmseqs/tmp/v5_mmseqs_hits_ind_test_*.tsv` |
+| T3 | 跑通 baseline 图内评测 `transductive_embed` | 已完成 | `evalute/run_eval_paper.sh` | 用户已完成运行 |
+| T4 | 跑通 baseline 图外评测 `inductive_mmseqs` | 已完成 | `evalute/run_eval_paper.sh` | 用户已完成运行 |
+| T5 | 定位 full 模型训练入口与启动命令 | 已完成 | `train/run_bce_ddp.sh` | 已确认 `PROFILE=full` 为 full 训练入口 |
+| T6 | 训练 full 模型 checkpoint | 已完成 | `train/run_bce_ddp.sh full` | full 训练已完成，可进入 full 模型评测阶段 |
+| T7 | 评测 full 模型 `inductive_full` | 已完成 | `evalute/run_eval_paper.sh inductive_full` | full 已完成评测，但结果低于 baseline `inductive_mmseqs` |
+| T8 | 汇总 baseline/full/ablation 主结果表 | 已完成 | `outputs/eval_runs/*` | 已汇总 baseline、full、`full_40k`、`ablation_hier`、`ablation_hardneg`、`ablation_transductive_full` |
+| T9 | 跑消融实验 | 已完成第一轮 | `train/run_bce_ddp.sh` | `ablation_hier`、`ablation_hardneg`、`ablation_transductive_full` 已完成 |
+| T10 | 判断 full 退化来源 | 已完成第一轮 | `outputs/eval_runs/*` | 已排除 `fusion` / `hierarchy` / `hard negative` 为单独主因，锁定训练 split 为关键变量 |
+| T11 | 暂停实现并分析 split 问题 | 进行中 | `data/ProteinGO_Real/*.tsv` | 下一步转向比较 `train/valid` 与 `inductive_train/valid` 的监督分布差异 |
+
+### Current Next Action
+
+当前最直接的下一步不是继续新增实现，而是暂停并分析 `transductive` / `inductive` 训练 split 的差异，重点回答：
+
+```text
+为什么 `ablation_transductive_full` 在 `inductive_mmseqs` 上优于 baseline 和原始 full，
+而使用 `inductive_train.tsv / inductive_valid.tsv` 的 full 系列实验整体退化？
+```
+
+建议下一步先做：
+
+1. 统计 `train.tsv` vs `inductive_train.tsv`
+2. 统计 `valid.tsv` vs `inductive_valid.tsv`
+3. 比较蛋白集合、标签密度、namespace 分布、PPI 可见性差异
+4. 确定论文主结果应如何呈现 `ablation_transductive_full`
+
+### Full Training Profile
+
+当前 `full` profile 已确认使用以下设定：
+
+- split: `inductive`
+- train file: `inductive_train.tsv`
+- valid file: `inductive_valid.tsv`
+- hierarchy loss: `lambda_hier=0.1`
+- hierarchy margin: `hier_margin=0.0`
+- hard negative loss: `lambda_hard_neg=0.05`
+- hard negative topk: `64`
+- hard negative mode: `namespace`
+
+后续若训练命令、超参数或输出目录变更，应优先更新本节和上表，再开始执行。
+
+### Latest Blocker Note
+
+- 时间：`2026-04-29`
+- 阶段：`full` 训练首次启动
+- 现象：`RuntimeError: mat1 and mat2 shapes cannot be multiplied (256x350393 and 3x350393)`
+- 原因：`train/model_common.py` 中 namespace-aware hard negative 的矩阵乘法方向写反
+- 处理：已修复为 `labels @ namespace_mask.T -> [batch, namespace]`，再由 `allowed_ns @ namespace_mask -> [batch, entity]`
+- 当前状态：等待用户在 GPU 环境重新启动 `full` 训练确认
+
+### Latest Regression Diagnosis
+
+- 时间：`2026-04-29`
+- 现象：`full` checkpoint 在 `inductive_mmseqs` 和 `inductive_full` 下都显著低于 baseline `inductive_mmseqs`
+- 证据：
+  - 使用 `full` checkpoint 跑 `inductive_mmseqs`，结果与 `inductive_full` 几乎一致
+  - 扫描 `FUSION_W_PROPAGATION=0.0/0.05/0.1`，指标几乎不变
+- 当前判断：主要不是推理融合权重问题，而是训练侧退化
+- 下一步：优先做训练消融，定位是 `hierarchy loss` 还是 `hard negative loss` 导致性能下降
+
+### Latest Experiment Summary
+
+- 时间：`2026-05-06`
+- 已完成的关键实验：
+  - `full_ckpt_inductive_mmseqs`
+  - `full_fusion_0 / 0.05 / 0.1 / 0.2`
+  - `full_40k_inductive_mmseqs`
+  - `ablation_hier_inductive_mmseqs`
+  - `ablation_hardneg_inductive_mmseqs`
+  - `ablation_transductive_full_inductive_mmseqs`
+  - `ablation_transductive_full_inductive_full`
+- 关键结果：
+  - 原始 `full` 无论跑 `inductive_mmseqs` 还是 `inductive_full` 都低于 baseline
+  - 融合权重扫描几乎无影响，说明不是 `fusion_w_propagation` 主导退化
+  - `ablation_hier` 与 `full` 基本重合，说明 `hierarchy loss` 不是主因
+  - `ablation_hardneg` 改变了 threshold/calibration，但没有恢复到 baseline，说明 `hard negative` 不是唯一主因
+  - `full_40k` 更差，说明“训练图中间更好”并不能代表最终 `ind_test + MMseqs` 更好
+  - `ablation_transductive_full` 显著回升，并在 `BP/MF` 上超过 baseline `inductive_mmseqs`
+- 当前判断：
+  - 问题关键变量是训练 split
+  - 增强项本身不是无效，而是在 `inductive_train.tsv / inductive_valid.tsv` 这条训练线上失效
+  - `inductive_full` 在更强 checkpoint 上也没有比 `inductive_mmseqs` 更强，说明当前瓶颈主要在训练阶段而不是传播融合阶段
+
 ## Current State Analysis
 
 基于仓库只读检查，当前代码已经具备论文原型，而不是“只把损失换成 BCE”。
@@ -70,6 +161,9 @@
 - 用户已跑出的结果
   - 图内 `BP/MF/CC` 的 `Fmax` 大约在 `0.90` 左右。
   - 图外使用 `MMseqs` 检索时 `Fmax` 大约在 `0.75` 左右。
+- 当前最新实验结论
+  - `ablation_transductive_full + inductive_mmseqs` 已成为当前最优图外候选
+  - 原始 `full` 路线未能超过 baseline，且退化主要与 `inductive` 训练 split 有关
 
 ### 当前系统的主要短板
 
@@ -87,11 +181,10 @@
    - 对相近 GO、同 namespace 内近邻 GO、同祖先分支 GO 的区分能力可能不足。
 
 4. 数据切分与实验叙事还不够“论文化”
-   - 当前 `train/valid/test` 更像工程划分。
-   - 若要冲更强投稿，需要清晰区分：
-     - transductive split
-     - inductive split
-     - 可选的 cross-namespace / cold-start 强泛化设定
+   - 当前已经具备 `transductive` / `inductive` 双训练线，但实验结果表明两者与最终评测目标并未对齐。
+   - 目前最需要解释的不是“有没有 split”，而是：
+     - 为什么 `inductive` 训练 split 反而伤害最终图外结果
+     - `ablation_transductive_full` 在论文里应被如何定位
 
 5. 方法名和贡献点尚未收束
    - 现在仓库里有训练增强、检索增强、图传播增强多个亮点，但论文必须收束成 2-3 个核心贡献。
@@ -232,6 +325,9 @@
 1. 主结果
    - 图内：`BP/MF/CC` 上报告 `Fmax`、`AUPRC`
    - 图外：`BP/MF/CC` 上报告 `Fmax`、`AUPRC`
+   - 当前候选主结果需要在以下两条线之间做论证：
+     - 严格 `inductive` 训练 + 图外评测
+     - `transductive` 训练增强版 + 图外评测
 
 2. 消融实验
    - baseline：当前 `BCE + KGE reg`
@@ -257,6 +353,11 @@
    - dump top anchors
    - 展示 PPI propagation 前后预测变化
    - 展示 hierarchy correction 前后父子 GO 一致性变化
+
+6. split 分析
+   - 比较 `train.tsv / valid.tsv` 与 `inductive_train.tsv / inductive_valid.tsv`
+   - 统计蛋白重叠、标签密度、namespace 分布、PPI 连接情况
+   - 说明为什么 `inductive` 训练线会伤害最终 `ind_test + MMseqs`
 
 #### 建议验收阈值
 

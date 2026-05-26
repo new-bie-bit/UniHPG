@@ -1,0 +1,98 @@
+{
+  "os": "Linux-5.10.0-136.12.0.86.oe2203sp1.x86_64-x86_64-with-glibc2.31",
+  "python": "CPython 3.10.19",
+  "startedAt": "2026-05-13T02:59:06.996190Z",
+  "args": [
+    "--data_path",
+    "/home/dataset-local/data_local/wengchuangchuang/LLaGO_EMNLP/data",
+    "--dataset",
+    "ProteinGO_Real",
+    "--model",
+    "DistMult",
+    "--hidden_dim",
+    "1024",
+    "--entity_struct_embeddings_path",
+    "/home/dataset-local/data_local/wengchuangchuang/LLaGO_EMNLP/data/ProteinGO_Real/entity_struct_embeddings.npy",
+    "--entity_struct_mask_path",
+    "/home/dataset-local/data_local/wengchuangchuang/LLaGO_EMNLP/data/ProteinGO_Real/entity_struct_mask.npy",
+    "--pos_weight",
+    "100",
+    "--lambda_reg",
+    "0.1",
+    "--batch_size",
+    "512",
+    "--learning_rate",
+    "1e-4",
+    "--max_steps",
+    "100000",
+    "--log_steps",
+    "100",
+    "--valid_steps",
+    "10000",
+    "--save_checkpoint_steps",
+    "10000",
+    "--save_path",
+    "/home/dataset-local/data_local/wengchuangchuang/LLaGO_EMNLP/outputs/train_runs/ablation_transductive_full_textalign",
+    "--do_valid",
+    "--namespace_split_mode",
+    "transductive",
+    "--train_file_name",
+    "train.tsv",
+    "--valid_file_name",
+    "valid.tsv",
+    "--lambda_hier",
+    "0.1",
+    "--hier_margin",
+    "0.0",
+    "--lambda_hard_neg",
+    "0.05",
+    "--hard_neg_topk",
+    "64",
+    "--hard_neg_mode",
+    "namespace",
+    "--lambda_head_text_align",
+    "0.1"
+  ],
+  "program": "/home/dataset-local/data_local/wengchuangchuang/LLaGO_EMNLP/train/train_bce.py",
+  "codePath": "train/train_bce.py",
+  "codePathLocal": "train/train_bce.py",
+  "git": {
+    "remote": "git@github.com:new-bie-bit/UniHPG.git",
+    "commit": "66651089feae2f7ffa067d056669a2d0f9a8c794"
+  },
+  "email": "1963588773@qq.com",
+  "root": "/home/dataset-local/data_local/wengchuangchuang/LLaGO_EMNLP",
+  "host": "ide-fbc0112d8b1642be8e1647614c5e28ce-0d9065",
+  "executable": "/opt/conda/envs/PyG/bin/python",
+  "cpu_count": 64,
+  "cpu_count_logical": 128,
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "gpu_count": 2,
+  "disk": {
+    "/": {
+      "total": "53687091200",
+      "used": "42111766528"
+    }
+  },
+  "memory": {
+    "total": "1081291259904"
+  },
+  "gpu_nvidia": [
+    {
+      "name": "NVIDIA A100-SXM4-80GB",
+      "memoryTotal": "85899345920",
+      "cudaCores": 6912,
+      "architecture": "Ampere",
+      "uuid": "GPU-a6f2b8aa-463e-53f2-f86b-01ca62e24fa0"
+    },
+    {
+      "name": "NVIDIA A100-SXM4-80GB",
+      "memoryTotal": "85899345920",
+      "cudaCores": 6912,
+      "architecture": "Ampere",
+      "uuid": "GPU-004bf5fb-95e1-65fb-8bb1-a9fac0f2cdb7"
+    }
+  ],
+  "cudaVersion": "13.0",
+  "writerId": "x1bfkairdlp9wi34apkvvz2h8p0c8w8m"
+}

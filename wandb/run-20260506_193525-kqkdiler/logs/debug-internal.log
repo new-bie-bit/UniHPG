@@ -1,0 +1,5 @@
+{"time":"2026-05-06T19:35:25.850772222+08:00","level":"INFO","msg":"stream: starting","core version":"0.24.0"}
+{"time":"2026-05-06T19:35:31.326665757+08:00","level":"INFO","msg":"api: retrying error","error":"Post \"https://api.wandb.ai/graphql\": read tcp 127.0.0.1:47144->127.0.0.1:7890: read: connection reset by peer"}
+{"time":"2026-05-06T19:35:38.793241479+08:00","level":"INFO","msg":"api: retrying error","error":"Post \"https://api.wandb.ai/graphql\": read tcp 127.0.0.1:47214->127.0.0.1:7890: read: connection reset by peer"}
+{"time":"2026-05-06T19:35:48.661175606+08:00","level":"INFO","msg":"api: retrying error","error":"Post \"https://api.wandb.ai/graphql\": read tcp 127.0.0.1:48474->127.0.0.1:7890: read: connection reset by peer"}
+{"time":"2026-05-06T19:36:02.450102317+08:00","level":"INFO","msg":"api: retrying error","error":"Post \"https://api.wandb.ai/graphql\": read tcp 127.0.0.1:44740->127.0.0.1:7890: read: connection reset by peer"}

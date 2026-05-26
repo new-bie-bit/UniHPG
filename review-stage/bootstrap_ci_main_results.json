@@ -1,0 +1,88 @@
+{
+  "n_bootstrap": 1000,
+  "ci_level": 0.95,
+  "seed": 42,
+  "results": {
+    "BP": {
+      "unihpg_fmax": 0.5891,
+      "unihpg_auprc": 0.3349,
+      "mmseqs_fmax": 0.4488,
+      "mmseqs_auprc": 0.5053,
+      "delta_fmax": 0.1402,
+      "delta_auprc": -0.1705,
+      "unihpg_pauprc": 0.5,
+      "unihpg_pauprc_ci": [
+        0.4832,
+        0.5173
+      ],
+      "mmseqs_pauprc": 0.3575,
+      "mmseqs_pauprc_ci": [
+        0.3385,
+        0.3783
+      ],
+      "delta_pauprc": 0.1425,
+      "delta_pauprc_ci": [
+        0.1312,
+        0.1546
+      ],
+      "wilcoxon_stat": 745114.0,
+      "wilcoxon_p": 1.8312e-106,
+      "n_proteins": 1800,
+      "n_valid": 1800
+    },
+    "MF": {
+      "unihpg_fmax": 0.7156,
+      "unihpg_auprc": 0.5113,
+      "mmseqs_fmax": 0.528,
+      "mmseqs_auprc": 0.6437,
+      "delta_fmax": 0.1876,
+      "delta_auprc": -0.1325,
+      "unihpg_pauprc": 0.6705,
+      "unihpg_pauprc_ci": [
+        0.6501,
+        0.6922
+      ],
+      "mmseqs_pauprc": 0.4613,
+      "mmseqs_pauprc_ci": [
+        0.4361,
+        0.4863
+      ],
+      "delta_pauprc": 0.2092,
+      "delta_pauprc_ci": [
+        0.1927,
+        0.2269
+      ],
+      "wilcoxon_stat": 328199.0,
+      "wilcoxon_p": 2.2018e-89,
+      "n_proteins": 1275,
+      "n_valid": 1275
+    },
+    "CC": {
+      "unihpg_fmax": 0.7178,
+      "unihpg_auprc": 0.5194,
+      "mmseqs_fmax": 0.5616,
+      "mmseqs_auprc": 0.6355,
+      "delta_fmax": 0.1562,
+      "delta_auprc": -0.1161,
+      "unihpg_pauprc": 0.66,
+      "unihpg_pauprc_ci": [
+        0.6404,
+        0.6775
+      ],
+      "mmseqs_pauprc": 0.4688,
+      "mmseqs_pauprc_ci": [
+        0.4469,
+        0.4896
+      ],
+      "delta_pauprc": 0.1912,
+      "delta_pauprc_ci": [
+        0.1758,
+        0.207
+      ],
+      "wilcoxon_stat": 424296.5,
+      "wilcoxon_p": 1.9313e-102,
+      "n_proteins": 1479,
+      "n_valid": 1479
+    }
+  }
+}
