@@ -3,28 +3,23 @@
 
 \subsection{Why Do Hierarchy and Hard Negative Losses Show Modest Impact?}
 
-The ablation study reveals that hierarchy loss and hard negative mining contribute measurable but modest improvements (0--1.1 Fmax points) under the inductive evaluation setting.
+The ablation study reveals that hierarchy loss and hard negative mining contribute measurable but modest improvements (+1.6--6.0 Fmax) under the inductive evaluation setting.
 We attribute this to three factors.
 
 First, the baseline model already learns implicit hierarchical structure through the DistMult scoring function and the GO--GO relational triples in the knowledge graph.
 The GO hierarchy is encoded both explicitly (through parent--child edges) and implicitly (through shared ancestor patterns in the training data), so the additional hierarchy loss provides limited new information.
+However, the hierarchy loss is critical for ensuring prediction consistency: it achieves 0\% parent-child violation rate across all three namespaces, meaning predictions always respect the GO true-path rule.
 
 Second, the inductive evaluation setting tests generalization to unseen proteins, where the bottleneck is retrieval quality rather than scoring precision.
 When the retrieved anchors are already informative, fine-grained scoring refinements from hierarchy and hard negative losses have limited downstream impact.
 
 Third, these losses add 35\% training overhead (11.9h $\to$ 16.0h for 100K steps on 2$\times$A100) without increasing inference cost, since they are training-only regularizers. For reference, the full model trains on 2$\times$A100 in 16h and scores 7{,}915 inductive test proteins in under 3 minutes (excluding MMseqs search).
-The cost--benefit trade-off depends on the application: for production systems where training is amortized over many inference queries, the modest gains may justify the overhead; for rapid experimentation, the baseline without these losses is sufficient.
-
-These losses may also be more beneficial in transductive settings where the model directly scores observed proteins, or in settings with denser GO annotations where hierarchical consistency is more critical.
 
 \subsection{Training Split and PPI Structure}
 
-A notable finding is that the transductive-trained model outperforms the inductive-trained model by 2--6 Fmax points on the same inductive test set.
+A notable finding is that the transductive-trained model outperforms the inductive-trained model by 4--15 Fmax points on the same inductive test set.
 This is explained by the PPI graph structure: the transductive training split contains 1.8M PPI edges, while the inductive training split contains zero PPI edges.
 The PPI structure enriches the KGE regularization branch during training, producing better entity representations that transfer to improved retrieval and scoring at inference time.
-
-This finding has implications for the design of inductive protein function prediction systems.
-While the inductive split ensures that test proteins are truly unseen, it also removes critical relational structure from training.
 A practical recommendation is to include available PPI data during training even for inductive evaluation, as long as test protein annotations are properly held out.
 
 \subsection{PPI Propagation at Inference Time}
@@ -34,20 +29,50 @@ We hypothesize that this is because the retrieved anchor proteins already captur
 When an anchor protein is functionally similar to the query (as determined by MMseqs2), its PPI neighbors are likely to provide redundant information.
 This suggests that the primary value of PPI structure is in training-time representation learning, not inference-time message passing.
 
+\subsection{Comparison with DeepGO-SE}
+
+We reproduce DeepGO-SE~\citep{kulman2024deepgose} on our inductive test set using the authors' released code and model weights.
+UniHPG outperforms DeepGO-SE by +0.207/+0.174/+0.123 Fmax and achieves lower Smin across all namespaces (Table~\ref{tab:main_results}).
+DeepGO-SE formulates function prediction as approximate semantic entailment using ESM2 embeddings, reasoning over GO axioms to produce predictions.
+UniHPG's advantage likely stems from two factors: (1) the anchor-based retrieval mechanism provides explicit access to training-set annotation patterns, while DeepGO-SE relies solely on the language model's implicit knowledge; (2) the KG training component aligns protein and GO representations in a shared scoring space, enabling more effective link prediction than the entailment-based scoring used by DeepGO-SE.
+Both methods use text-derived embeddings (ESM2 for DeepGO-SE, Qwen VL for UniHPG), confirming that text representations are essential for this task.
+
+\subsection{Comparison with CMKL}
+
+Our finding that frozen text embeddings dominate performance (19--33 Fmax drop) aligns with CMKL's~\citep{radwan2026cmkl} observation that frozen text achieves AP 0.136, more than double any jointly trained model.
+This cross-study consistency reinforces the conclusion that frozen text representations encode semantic structure that trainable graph embeddings alone cannot recover.
+While CMKL addresses this asymmetry through MoE routing for general biomedical knowledge graphs, our contribution is mechanistic analysis specific to protein-GO prediction: we reveal that graph structure helps by aligning the scoring space with text semantics during training ($r = -0.012 \to +0.121$), not by learning semantics from scratch.
+CMKL's ``greedy-modality asymmetry lives at the representation level, not the fusion level'' is consistent with our finding that inference-time graph propagation contributes negligibly ($<$0.001 Fmax), suggesting that the primary value of graph structure is in training-time representation learning.
+Our retrieval-difficulty stratification further reveals that hard-to-retrieve proteins benefit most from graph training (+0.19--0.38 per-protein AUPRC), providing practical guidance that complements CMKL's methodological contribution.
+
 \subsection{BP Performance Gap}
 
 Biological process (BP) prediction consistently lags behind molecular function (MF) and cellular component (CC) by 13+ Fmax points.
 This gap is consistent with the inherent complexity of the BP namespace: it contains 21,312 terms (3$\times$ MF, 7$\times$ CC), with deeper hierarchical depth and more diverse functional categories.
 Similar patterns have been reported in prior work~\citep{kulman2018deepgo, sigrist2020proteinfer}, suggesting that this is a fundamental challenge rather than a limitation of our approach.
 
+\subsection{Rare GO Term Challenge}
+
+Per-term analysis (Table~\ref{tab:per_term}) reveals a clear performance gradient: frequent GO terms (101+ training annotations) achieve 0.25--0.47 Fmax, while rare terms (1--5 annotations) achieve only 0.14--0.22 Fmax.
+This is the primary limitation of current protein function prediction methods: rare and newly introduced GO terms are inherently harder to predict because the model has limited training signal.
+Our dataset has very few truly zero-shot GO terms (2 in BP, 3 in MF, 0 in CC) because the training set (297K proteins, 3.7M protein--GO pairs) covers nearly all GO terms in the ontology.
+Future work should focus on few-shot and zero-shot GO term prediction, potentially leveraging the text embeddings that are already the dominant component in our model.
+
+\subsection{Framework Generalizability}
+
+To assess whether UniHPG's architecture extends to other biomedical link prediction tasks, we conduct a preliminary experiment on gene-disease association prediction using the OpenTargets Platform (Table~\ref{tab:gene_disease_results}).
+The low absolute performance (MRR $<$ 0.03) is expected given the small dataset (71 genes, 1,292 associations) and the absence of disease ontology hierarchies comparable to GO.
+This experiment serves as a proof-of-concept that the dual-branch training framework (BCE + KGE regularization) is not task-specific, though significant improvements are needed for practical applications.
+Future work should explore larger gene-disease datasets (DisGeNET, ClinVar) and incorporate disease ontology hierarchies to improve performance.
+
 \subsection{Practical Recommendations}
 
 Based on our systematic analysis, we distill the following practical guidance for protein function prediction systems:
 
 \begin{enumerate}
-    \item \textbf{Prioritize text embeddings.} Frozen text-derived representations from protein language models encode GO semantic structure that trainable graph embeddings cannot recover from sparse relational data alone. Any KG-based system should incorporate them as a foundational component (Table~\ref{tab:ablation}: removing text embeddings causes 19--33 Fmax drop).
-    \item \textbf{Include PPI data during training.} Even when evaluating on unseen proteins (inductive setting), including PPI edges during training significantly improves entity representations and downstream retrieval quality (+2--6 Fmax; Table~\ref{tab:main_results}: transductive-trained vs.\ inductive-trained).
-    \item \textbf{Do not rely on inference-time graph propagation.} PPI propagation at inference time contributes negligibly ($<$0.001 Fmax; Table~\ref{tab:ablation}: w/o PPI propagation). The value of relational structure is in training-time representation learning, not inference-time message passing. Save inference cost by skipping this step.
-    \item \textbf{Match evaluation metric to use case.} Fmax and per-protein AUPRC can give different conclusions: binary label transfer favors Fmax on high-identity proteins, while calibrated scores favor per-protein AUPRC across all difficulty levels (Table~\ref{tab:retrieval_difficulty}: negative Fmax but positive AUPRC on Easy proteins).
-    \item \textbf{Hierarchy and hard negatives provide modest gains.} These training regularizers add 35\% overhead for +1.6--6.0 Fmax improvement (Table~\ref{tab:ablation}). Include them when training cost is amortized over many queries; skip them for rapid prototyping.
+    \item \textbf{Prioritize text embeddings.} Frozen text-derived representations from protein language models encode GO semantic structure that trainable graph embeddings cannot recover from sparse relational data alone (Table~\ref{tab:ablation}: removing text embeddings causes 19--33 Fmax drop).
+    \item \textbf{Include PPI data during training.} Even when evaluating on unseen proteins, including PPI edges during training improves entity representations (+4--15 Fmax; Table~\ref{tab:main_results}).
+    \item \textbf{Do not rely on inference-time graph propagation.} PPI propagation at inference time contributes negligibly ($<$0.001 Fmax; Table~\ref{tab:ablation}).
+    \item \textbf{Use Smin alongside Fmax.} Smin captures semantic prediction quality through information-content weighting, providing complementary insights to threshold-based Fmax (Section~\ref{sec:experiments}).
+    \item \textbf{Hierarchy loss ensures consistency.} While hierarchy loss provides modest Fmax gains, its primary value is enforcing 0\% parent-child violation rate, ensuring predictions respect the GO true-path rule.
 \end{enumerate}

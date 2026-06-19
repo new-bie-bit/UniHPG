@@ -42,6 +42,12 @@ COMMON_ARGS=(
   --do_valid
 )
 
+# 支持从checkpoint继续训练
+if [[ -n "${INIT_CHECKPOINT:-}" ]]; then
+  COMMON_ARGS+=(--init_checkpoint "${INIT_CHECKPOINT}")
+  echo "Resuming from checkpoint: ${INIT_CHECKPOINT}"
+fi
+
 PROFILE_ARGS=()
 case "${PROFILE}" in
   baseline)

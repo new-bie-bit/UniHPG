@@ -1,9 +1,30 @@
 {
-  "round": 17,
-  "status": "completed",
-  "last_score": 6.0,
-  "last_verdict": "almost (summary-only review; full paper scored 8.0 in round 15)",
-  "external_reviewer": true,
-  "timestamp": "2026-05-25T13:00:00",
-  "note": "Fixed critical numerical inconsistency: 0.1-1.1 Fmax → 1.6-6.0 Fmax in 4 locations."
+  "round": 20,
+  "status": "in_progress",
+  "last_score": 7.0,
+  "last_verdict": "Almost, but not ready yet",
+  "reviewer_model": "gpt-5.5",
+  "timestamp": "2026-06-12",
+  "key_weaknesses": [
+    "DIAMOND comparison destabilizing \u2014 need coverage-stratified evaluation",
+    "Nonstandard Fmax \u2014 need CAFA-style + bootstrap CI",
+    "Leakage risk not fully closed \u2014 need explicit leakage-control subsection",
+    "Modest novelty \u2014 frame as practical contribution",
+    "No uncertainty estimates \u2014 need bootstrap CIs",
+    "BP weaker \u2014 need BP-specific analysis",
+    "Baseline fairness \u2014 need fairness table"
+  ],
+  "top_3_fixes": [
+    "Re-evaluate DIAMOND by coverage subset (all-test, covered-only, uncovered-only, hybrid)",
+    "Add CAFA-style evaluation + bootstrap 95% CI",
+    "Add leakage/ablation evidence for text/KG contributions"
+  ],
+  "pending_experiments": [
+    "DIAMOND coverage-stratified evaluation",
+    "Bootstrap confidence intervals",
+    "Leakage control ablation (no-text, sequence-only)",
+    "BP-specific error analysis",
+    "Baseline fairness table",
+    "PR curves and training curves"
+  ]
 }

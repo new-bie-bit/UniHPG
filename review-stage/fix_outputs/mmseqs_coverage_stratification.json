@@ -1,0 +1,67 @@
+{
+  "total_queries": 7245,
+  "strata": {
+    "no_hit": 0,
+    "0_30": 399,
+    "30_50": 1383,
+    "50_70": 1537,
+    "70_100": 3926
+  },
+  "strata_proteins": {
+    "no_hit": [],
+    "0_30": [
+      "WBBL_ECOLI",
+      "YL271_YEAST",
+      "LMBD2_HUMAN",
+      "SGIP1_ARATH",
+      "YAN8_SCHPO",
+      "RRP36_HUMAN",
+      "TL29_ARATH",
+      "NADD_ECOLI",
+      "CUL8_YEAST",
+      "YP067_YEAST"
+    ],
+    "30_50": [
+      "FLHA_BACSU",
+      "GPI10_SCHPO",
+      "YO062_YEAST",
+      "CSE1_YEAST",
+      "DBPA_ECOLI",
+      "HELQ_CAEEL",
+      "SNX8_HUMAN",
+      "DHPS1_MYCTU",
+      "SYJ2_SCHPO",
+      "KDGK_THET8"
+    ],
+    "50_70": [
+      "EXTL3_HUMAN",
+      "INT4_ARATH",
+      "MUC4_MOUSE",
+      "ACON_LEGPH",
+      "CLD_IDEDE",
+      "YGFX_SERS3",
+      "RL4_CAEEL",
+      "EFR3B_HUMAN",
+      "YSC84_YEAST",
+      "PSB1_DROME"
+    ],
+    "70_100": [
+      "CAMP3_MOUSE",
+      "CP1A3_ONCMY",
+      "EBP1_ARATH",
+      "GSHB_MOUSE",
+      "IOD1_RAT",
+      "KRT81_HUMAN",
+      "MEF2D_MOUSE",
+      "MYB33_ARATH",
+      "IPO7_HUMAN",
+      "S39A6_MOUSE"
+    ]
+  },
+  "identity_distribution": {
+    "mean": 0.6888129744651484,
+    "median": 0.737,
+    "min": 0.16,
+    "max": 1.0
+  }
+}

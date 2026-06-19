@@ -25,6 +25,11 @@ except ImportError:
 from train.model_common import UniHPG
 from train.utils import read_entity_initial_embedding, read_triple
 
+try:
+    from compute_smin import SminComputer
+except ImportError:
+    SminComputer = None
+
 EPS = 1e-8
 
 try:
@@ -468,6 +473,8 @@ def construct_args():
     parser.add_argument('--pred_save_npz', action='store_true')
     parser.add_argument('--metrics_output_tsv', type=str, default='')
     parser.add_argument('--metrics_output_jsonl', type=str, default='')
+    parser.add_argument('--compute_smin', action='store_true',
+                        help='Compute Smin (minimum semantic distance) metric per namespace')
     parser.add_argument('--run_tag', type=str, default='')
     parser.add_argument('--predict_fasta', type=str, default='')
     parser.add_argument('--ppi_debug', action='store_true')
@@ -519,6 +526,7 @@ def _save_predictions(
     prot_names_included,
     go_ids_in_order,
     preds,
+    labels=None,
 ):
     import json as _json
 
@@ -551,10 +559,15 @@ def _save_predictions(
         _json.dump(meta, f, ensure_ascii=False, indent=2)
 
     preds = np.asarray(preds, dtype=np.float32)
+    save_dict = {"preds": preds}
+    if labels is not None:
+        save_dict["labels"] = np.asarray(labels, dtype=np.float32)
     if bool(getattr(args, "pred_save_npz", False)):
-        np.savez_compressed(os.path.join(out_dir, f"{base}.preds.npz"), preds=preds)
+        np.savez_compressed(os.path.join(out_dir, f"{base}.preds.npz"), **save_dict)
     else:
         np.save(os.path.join(out_dir, f"{base}.preds.npy"), preds)
+        if labels is not None:
+            np.save(os.path.join(out_dir, f"{base}.labels.npy"), np.asarray(labels, dtype=np.float32))
 
 
 def _append_metrics_record(args, category, metrics):
@@ -2378,12 +2391,20 @@ def run_evaluation(args):
             mode=str(getattr(args, "hierarchy_post_mode", "none")),
         )
         if bool(getattr(args, "predict_only", False)):
+            # Build gt_matrix even in predict_only mode so we can save labels
+            gt_matrix_for_save = np.zeros((len(valid_indices), len(target_kg_go_ids)), dtype=np.float32)
+            for i, list_idx in enumerate(valid_indices):
+                annos = annotations_list[list_idx]
+                for ns_idx in annos:
+                    if ns_idx in ns_idx_to_col_idx:
+                        gt_matrix_for_save[i, ns_idx_to_col_idx[ns_idx]] = 1.0
             _save_predictions(
                 args=args,
                 category=category,
                 prot_names_included=prot_names_included,
                 go_ids_in_order=go_ids_in_order,
                 preds=all_preds,
+                labels=gt_matrix_for_save,
             )
             print(f"  >>> Saved predictions for {category} (n_proteins={len(all_preds)}, n_go={len(go_ids_in_order)})")
             print("-" * 40)
@@ -2401,22 +2422,45 @@ def run_evaluation(args):
         else:
             fmax, threshold, auprc = calculate_fmax_notebook_style(all_preds, gt_matrix)
 
-        _append_metrics_record(
-            args,
-            category,
-            {
-                "fmax": fmax,
-                "threshold": threshold,
-                "auprc": auprc,
-                "n_proteins": len(all_preds),
-                "n_go_terms": len(go_ids_in_order),
-            },
-        )
+        # Compute Smin
+        smin_val = None
+        smin_thresh = None
+        if SminComputer is not None and bool(getattr(args, "compute_smin", False)):
+            try:
+                if not hasattr(args, '_smin_computer'):
+                    args._smin_computer = SminComputer(
+                        dataset_pkl=args.dataset_pkl,
+                        namespace_pkl=args.namespace_pkl,
+                        go_ancestor_closure_path=str(getattr(args, "go_ancestor_path", "") or ""),
+                    )
+                smin_result = args._smin_computer.compute(
+                    all_preds, gt_matrix, go_ids_in_order, category
+                )
+                smin_val = smin_result.smin
+                smin_thresh = smin_result.best_threshold
+            except Exception as e:
+                logging.warning(f"Smin computation failed for {category}: {e}")
+
+        metrics_record = {
+            "fmax": fmax,
+            "threshold": threshold,
+            "auprc": auprc,
+            "n_proteins": len(all_preds),
+            "n_go_terms": len(go_ids_in_order),
+        }
+        if smin_val is not None:
+            metrics_record["smin"] = smin_val
+            metrics_record["smin_threshold"] = smin_thresh
+
+        _append_metrics_record(args, category, metrics_record)
 
         print(f"  >>> {category.upper()} Results:")
         print(f"  Fmax: {fmax:.4f}")
         print(f"  Threshold: {threshold:.4f}")
         print(f"  AUPRC: {auprc:.4f}")
+        if smin_val is not None:
+            print(f"  Smin: {smin_val:.4f}")
+            print(f"  Smin Threshold: {smin_thresh:.4f}")
         print("-" * 40)
 
 

@@ -168,7 +168,18 @@ class UniHPG(nn.Module):
         batch_size = head_vec.size(0)
         nentity = entity_emb.size(0)
         if self.model_name == "DistMult":
-            return (head_vec * relation_vec).matmul(entity_emb.transpose(0, 1))
+            # 处理double_entity_embedding的情况
+            # entity_dim可能是hidden_dim*2，而relation_dim是hidden_dim
+            # 需要将entity embedding拆分为head和tail两部分
+            entity_dim = entity_emb.size(1)
+            rel_dim = relation_vec.size(0)
+            if entity_dim > rel_dim:
+                # 拆分entity embedding为head和tail部分
+                head_part = head_vec[:, :rel_dim]
+                tail_part = entity_emb[:, :rel_dim]
+                return (head_part * relation_vec).matmul(tail_part.transpose(0, 1))
+            else:
+                return (head_vec * relation_vec).matmul(entity_emb.transpose(0, 1))
 
         head_batch = head_vec.unsqueeze(1)
         rel_batch = relation_vec.view(1, 1, -1).expand(batch_size, 1, -1)
@@ -179,16 +190,19 @@ class UniHPG(nn.Module):
     def forward(self, sample, mode='single'):
         """
         前向传播方法，用于计算给定三元组的评分。
-        
+
         参数：
         - sample: 输入的样本数据（正样本或负样本）
         - mode: 模式（'single', 'head-batch', 'tail-batch'）
-        
+
         返回：
         - text_dist: 文本距离
         - link_pred_score: 预测的链接分数
         """
-        
+        # 处理entity_dim > rel_dim的情况（DistMult需要对齐维度）
+        rel_dim = self.relation_dim
+        need_slice = self.entity_dim > rel_dim
+
         # 单一模式下的计算
         if mode == 'single':
             relation = torch.index_select(self.relation_embedding, dim=0, index=sample[:, 1]).unsqueeze(1)
@@ -196,60 +210,72 @@ class UniHPG(nn.Module):
             tail_init = torch.index_select(self.entity_embedding_init, dim=0, index=sample[:, 2]).unsqueeze(1)
             head_text = torch.index_select(self.entity_text_embeddings_buffer, dim=0, index=sample[:, 0]).unsqueeze(1)
             tail_text = torch.index_select(self.entity_text_embeddings_buffer, dim=0, index=sample[:, 2]).unsqueeze(1)
-            
+
             head_combined = self.rho * head_init + (1 - self.rho) * head_text
             tail_combined = self.rho * tail_init + (1 - self.rho) * tail_text
-            
+
+            if need_slice:
+                head_combined = head_combined[:, :, :rel_dim]
+                tail_combined = tail_combined[:, :, :rel_dim]
+
             link_pred_score = self.score_func(head_combined, relation, tail_combined, mode)
-            
+
             return link_pred_score
-            
+
         # 针对批量计算的头实体模式
         elif mode == 'head-batch':
             tail_part, head_part = sample
             batch_size, negative_sample_size = head_part.size(0), head_part.size(1)
-            
+
             relation  = torch.index_select(self.relation_embedding, dim=0, index=tail_part[:, 1]).unsqueeze(1)
             tail_init = torch.index_select(self.entity_embedding_init, dim=0, index=tail_part[:, 2]).unsqueeze(1)
             head_init = torch.index_select(self.entity_embedding_init, dim=0, index=head_part.reshape(-1)).reshape(batch_size, negative_sample_size, -1)
             tail_text = torch.index_select(self.entity_text_embeddings_buffer, dim=0, index=tail_part[:, 2]).unsqueeze(1)
             head_text = torch.index_select(self.entity_text_embeddings_buffer, dim=0, index=head_part.reshape(-1)).reshape(batch_size, negative_sample_size, -1)
-            
+
             tail_combined = self.rho * tail_init + (1 - self.rho) * tail_text
             head_combined = self.rho * head_init + (1 - self.rho) * head_text
-            
+
+            if need_slice:
+                head_combined = head_combined[:, :, :rel_dim]
+                tail_combined = tail_combined[:, :, :rel_dim]
+
             if self.text_dist_constraint == "true":
                 text_dist = self.distance(tail_combined, tail_text)
             else:
                 text_dist = torch.zeros((batch_size, 1), dtype=tail_combined.dtype, device=tail_combined.device)
-            
+
             link_pred_score = self.score_func(head_combined, relation, tail_combined, mode)
-        
+
         # 针对批量计算的尾实体模式
         elif mode == 'tail-batch':
             head_part, tail_part = sample
             batch_size, negative_sample_size = tail_part.size(0), tail_part.size(1)
-            
+
             relation  = torch.index_select(self.relation_embedding, dim=0, index=head_part[:, 1]).unsqueeze(1)
             head_init = torch.index_select(self.entity_embedding_init, dim=0, index=head_part[:, 0]).unsqueeze(1)
             tail_init = torch.index_select(self.entity_embedding_init, dim=0, index=tail_part.reshape(-1)).reshape(batch_size, negative_sample_size, -1)
             head_text = torch.index_select(self.entity_text_embeddings_buffer, dim=0, index=head_part[:, 0]).unsqueeze(1)
             tail_text = torch.index_select(self.entity_text_embeddings_buffer, dim=0, index=tail_part.reshape(-1)).reshape(batch_size, negative_sample_size, -1)
-            
-            head_combined = self.rho * head_init + (1 - self.rho) * head_text 
-            tail_combined = self.rho * tail_init + (1 - self.rho) * tail_text 
-            
+
+            head_combined = self.rho * head_init + (1 - self.rho) * head_text
+            tail_combined = self.rho * tail_init + (1 - self.rho) * tail_text
+
+            if need_slice:
+                head_combined = head_combined[:, :, :rel_dim]
+                tail_combined = tail_combined[:, :, :rel_dim]
+
             if self.text_dist_constraint == "true":
                 text_dist = self.distance(head_combined, head_text)
             else:
                 text_dist = torch.zeros((batch_size, 1), dtype=head_combined.dtype, device=head_combined.device)
-            
+
             link_pred_score = self.score_func(head_combined, relation, tail_combined, mode)
-        
+
         else:
             raise ValueError('不支持的模式 %s' % mode)
-        
-        return text_dist, link_pred_score 
+
+        return text_dist, link_pred_score
 
 
     @staticmethod

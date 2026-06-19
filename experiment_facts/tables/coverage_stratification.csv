@@ -1,0 +1,16 @@
+namespace,stratum,n_proteins,fmax,source
+BP,no_hit,301,0.227,review-stage/fix_outputs/ind_test_stratified_fmax.json
+BP,0_30,82,0.449,review-stage/fix_outputs/ind_test_stratified_fmax.json
+BP,30_50,405,0.421,review-stage/fix_outputs/ind_test_stratified_fmax.json
+BP,50_70,235,0.461,review-stage/fix_outputs/ind_test_stratified_fmax.json
+BP,70_100,777,0.640,review-stage/fix_outputs/ind_test_stratified_fmax.json
+MF,no_hit,159,0.225,review-stage/fix_outputs/ind_test_stratified_fmax.json
+MF,0_30,58,0.544,review-stage/fix_outputs/ind_test_stratified_fmax.json
+MF,30_50,319,0.603,review-stage/fix_outputs/ind_test_stratified_fmax.json
+MF,50_70,170,0.609,review-stage/fix_outputs/ind_test_stratified_fmax.json
+MF,70_100,569,0.709,review-stage/fix_outputs/ind_test_stratified_fmax.json
+CC,no_hit,240,0.347,review-stage/fix_outputs/ind_test_stratified_fmax.json
+CC,0_30,69,0.525,review-stage/fix_outputs/ind_test_stratified_fmax.json
+CC,30_50,282,0.589,review-stage/fix_outputs/ind_test_stratified_fmax.json
+CC,50_70,145,0.595,review-stage/fix_outputs/ind_test_stratified_fmax.json
+CC,70_100,743,0.786,review-stage/fix_outputs/ind_test_stratified_fmax.json

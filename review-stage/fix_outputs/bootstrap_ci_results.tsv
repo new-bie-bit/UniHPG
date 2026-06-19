@@ -1,0 +1,13 @@
+category	metric	point_estimate	ci_low	ci_high	std	n_proteins
+biological_process	fmax_micro	0.000000	0.000000	0.000000	0.000000	1800
+biological_process	fmax_macro	0.000000	0.000000	0.000000	0.000000	1800
+biological_process	auprc	0.000000	0.000000	0.000000	0.000000	1800
+biological_process	smin	inf	nan	nan	nan	1800
+molecular_function	fmax_micro	0.000000	0.000000	0.000000	0.000000	1275
+molecular_function	fmax_macro	0.000000	0.000000	0.000000	0.000000	1275
+molecular_function	auprc	0.000000	0.000000	0.000000	0.000000	1275
+molecular_function	smin	inf	nan	nan	nan	1275
+cellular_component	fmax_micro	0.000000	0.000000	0.000000	0.000000	1479
+cellular_component	fmax_macro	0.000000	0.000000	0.000000	0.000000	1479
+cellular_component	auprc	0.000000	0.000000	0.000000	0.000000	1479
+cellular_component	smin	inf	nan	nan	nan	1479

@@ -1,0 +1,8 @@
+method,bp_fmax,bp_auprc,bp_smin,mf_fmax,mf_auprc,mf_smin,cc_fmax,cc_auprc,cc_smin,source
+UniHPG,0.600,0.554,,0.715,0.724,,0.719,0.746,,outputs/eval_runs/inductive_mmseqs_100k/metrics.tsv
+ESM2+MLP,0.309,0.234,,0.305,0.221,,0.515,0.479,,paper/sections/experiments.tex
+MMseqs_transfer,0.449,,,0.528,,,0.562,,,paper/sections/experiments.tex
+DeepGO-SE,0.382,0.350,11.01,0.542,0.432,4.70,0.595,0.523,4.21,paper/sections/experiments.tex
+DeepGO,0.464,,,0.578,,,0.590,,,paper/sections/experiments.tex
+DeepGOPlus,0.494,,,0.626,,,0.613,,,paper/sections/experiments.tex
+ProteInfer,0.537,,,0.646,,,0.628,,,paper/sections/experiments.tex

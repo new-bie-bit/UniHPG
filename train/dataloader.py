@@ -125,9 +125,9 @@ class TrainDataset(ABC):
             negative_sample = np.random.randint(self.nentity, size=self.negative_sample_size*2)
             # 根据训练模式选择负样本
             if self.mode == 'head-batch':
-                mask = np.in1d(negative_sample, self.true_head[(relation, tail)], assume_unique=True, invert=True)
+                mask = np.isin(negative_sample, self.true_head[(relation, tail)], assume_unique=True, invert=True)
             elif self.mode == 'tail-batch':
-                mask = np.in1d(negative_sample, self.true_tail[(head, relation)], assume_unique=True, invert=True)
+                mask = np.isin(negative_sample, self.true_tail[(head, relation)], assume_unique=True, invert=True)
             else:
                 raise ValueError(f'不支持的训练模式 {self.mode}')
             negative_sample = negative_sample[mask]

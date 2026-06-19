@@ -121,3 +121,11 @@ The `inductive` training split hurts final inductive test metrics. The current b
 - `relation_id=8` corresponds to `Protein -> has_function -> GO`
 - WandB project name: `LLaGO`
 - Pre-trained LLM models stored in `LLMmodel/` (Qwen3-VL-8B-Instruct, Qwen3-VL-Embedding-8B)
+<!-- ARIS:BEGIN -->
+## ARIS Skill Scope
+ARIS skills installed in this project: 75 entries.
+Manifest: `.aris/installed-skills.txt` (lists every skill ARIS installed and its upstream target).
+For ARIS workflows, prefer the project-local skills under `.claude/skills/` over global skills.
+Do not modify or delete files inside any skill that is a symlink (symlinks point into `/home/dataset-assist-0/datafile/wengcchuang/Paper/LLAGO_BioInfomatics/Auto-claude-code-research-in-sleep`).
+Update with: `bash /home/dataset-assist-0/datafile/wengcchuang/Paper/LLAGO_BioInfomatics/Auto-claude-code-research-in-sleep/tools/install_aris.sh`  (re-runnable; reconciles new/removed skills).
+<!-- ARIS:END -->

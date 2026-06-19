@@ -1,10 +1,12 @@
 \section{Related Work}
 
-\paragraph{Structured-output prediction and hierarchical classification.}
-Multi-label classification over hierarchical label spaces has been studied extensively in NLP, including ultra-fine entity typing~\citep{choi2018ultra}, taxonomic text classification~\citep{kowsari2019hdlt}, and intent detection with hierarchical slot structures~\citep{qin2021cooperative}.
-These methods address the same core challenges as protein function prediction: large label spaces, label dependencies encoded in a DAG, and imbalanced positive/negative ratios.
-However, most hierarchical classification methods in NLP operate in a transductive setting where all label types are observed during training, and do not handle inductive prediction for unseen label-entity pairs.
-UniHPG addresses this gap by unifying hierarchical constraint enforcement with inductive grounding through retrieval.
+\paragraph{Protein function prediction.}
+Automated protein function prediction has been studied through sequence-based, structure-based, network-based, and ontology-aware approaches.
+Sequence-based methods infer functions from homologous proteins or protein language model representations~\citep{rives2021biological}, with DeepGO~\citep{kulman2018deepgo} and DeepGOPlus~\citep{szklarczyk2019deepgoplus} combining CNN-based sequence processing with GO hierarchy constraints.
+Recent ontology-aware methods exploit GO semantics more directly: DeepGOZero~\citep{kulman2023deepgozero} uses ontology axioms for zero-shot function prediction, while DeepGO-SE~\citep{kulman2024deepgose} formulates function prediction as approximate semantic entailment using ESM2 embeddings.
+STAR-GO~\citep{akca2026stargo} and MZSGO~\citep{cui2026mzsgo} further incorporate hierarchical ontology-informed semantic embeddings and multimodal zero-shot learning.
+Network-based methods use protein--protein interactions to propagate functional signals~\citep{you2019netgo}.
+UniHPG differs from these approaches by formulating function prediction as protein--GO link prediction in a unified scoring space, combining text-enhanced knowledge graph embeddings with anchor-based inductive grounding.
 
 \paragraph{Knowledge graph completion.}
 Knowledge graph embedding models represent entities and relations in a shared latent space and score candidate triples using functions such as TransE~\citep{bordes2013translating}, DistMult~\citep{yang2015distmult}, ComplEx~\citep{trouillon2016complex}, and RotatE~\citep{sun2019rotate}.
@@ -12,20 +14,15 @@ These models are effective for relational prediction but are inherently transduc
 Recent inductive KG completion methods~\citep{teru2020inductive, wang2021inductive} address unseen entities through subgraph reasoning or message passing, but require graph structure at inference time.
 UniHPG instead uses a lightweight text-enhanced scoring function that decouples entity representation from graph structure, enabling inference for entities outside the training graph through anchor-based grounding.
 
-\paragraph{Retrieval-augmented methods.}
-Retrieval-augmented generation (RAG)~\citep{lewis2020retrieval} has demonstrated that combining retrieval with learned reasoning improves generalization in language generation tasks.
-Recent work extends retrieval augmentation to classification~\citep{gao2024benefits}, information extraction~\citep{pan2024retrieval}, and knowledge-grounded QA~\citep{izacard2022atlas}.
-UniHPG draws a parallel with RAG but applies retrieval augmentation to \emph{structured-output prediction} rather than text generation: retrieved anchor entities are mapped into the same scoring space used by the knowledge graph backbone, rather than being concatenated as text context.
-
-\paragraph{Protein function prediction.}
-Protein function prediction has been studied through sequence-based, structure-based, network-based, and ontology-aware approaches.
-Sequence-based methods infer functions from homologous proteins or protein language model representations~\citep{rives2021biological}, while structure-based methods exploit predicted or experimentally resolved protein structures.
-Network-based methods use protein--protein interactions to propagate functional signals.
-Ontology-aware methods exploit GO hierarchy structure through label propagation, ontology embeddings, or logical constraints~\citep{kulman2018deepgo, szklarczyk2019deepgoplus}.
-UniHPG differs from these approaches by formulating function prediction as protein--GO link prediction in a unified scoring space, connecting the biological prediction task to the broader NLP literature on structured-output prediction and retrieval-augmented reasoning.
-
 \paragraph{Text-enhanced knowledge graphs.}
 Using pre-trained language model embeddings to enhance knowledge graph representations has been explored in entity alignment~\citep{liu2020kgea}, zero-shot KG completion~\citep{wang2021zero}, and entity typing~\citep{onoe2020modeling}.
 The key insight is that frozen text embeddings encode semantic structure that trainable graph embeddings alone cannot recover, especially for sparsely connected entities.
 Most closely related to our work, LLaDR~\citep{xiang2025lladr} proposes using LLM-derived text representations to fine-tune knowledge graph embeddings for drug repurposing, demonstrating that injecting treatment-relevant textual knowledge into KGE models improves biomedical concept representations.
-UniHPG adapts this text-enhanced KGE framework to protein function prediction with three key extensions: (1) a multi-label BCE training objective with hierarchy and hard-negative regularizers (vs.\ standard KGE loss); (2) anchor-based inductive grounding that enables prediction for unseen entities without graph structure at inference time; and (3) a systematic retrieval-difficulty-stratified analysis that reveals when and how graph structure contributes beyond text embeddings.
+CMKL~\citep{radwan2026cmkl} investigates modality-aware continual learning for biomedical knowledge graphs, finding that ``greedy-modality asymmetry lives at the representation level, not the fusion level''---frozen text achieves AP 0.136, more than double any jointly trained model.
+While CMKL addresses this asymmetry through MoE routing, our contribution is mechanistic analysis: we reveal training-vs-inference distinction (graph helps primarily at training time), retrieval-difficulty stratification (hard proteins benefit most), and practical system design recommendations.
+UniHPG adapts this text-enhanced KGE framework to protein function prediction with three key extensions: (1) a multi-label BCE training objective with hierarchy and hard-negative regularizers; (2) anchor-based inductive grounding; and (3) a systematic retrieval-difficulty-stratified analysis.
+
+\paragraph{Retrieval-augmented methods.}
+Retrieval-augmented generation (RAG)~\citep{lewis2020retrieval} has demonstrated that combining retrieval with learned reasoning improves generalization in language generation tasks.
+Recent work extends retrieval augmentation to classification~\citep{gao2024benefits}, information extraction~\citep{pan2024retrieval}, and knowledge-grounded QA~\citep{izacard2022atlas}.
+UniHPG draws a parallel with RAG but applies retrieval augmentation to structured-output prediction: retrieved anchor proteins are mapped into the same scoring space used by the knowledge graph backbone, rather than being concatenated as text context.

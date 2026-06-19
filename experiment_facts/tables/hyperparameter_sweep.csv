@@ -1,0 +1,15 @@
+sweep_type,configuration,bp_fmax,mf_fmax,cc_fmax,source
+retrieval,qwen_text_similarity,0.268,0.337,0.442,outputs/eval_runs/sweep_v2_anchor_qwen
+retrieval,esm2_embedding,0.396,0.508,0.679,outputs/eval_runs/sweep_v2_anchor_esm2
+retrieval,mmseqs_sequence,0.591,0.700,0.706,outputs/eval_runs/sweep_v2_anchor_mmseqs
+retrieval,mmseqs_esm2_ensemble,0.525,0.679,0.735,outputs/eval_runs/sweep_v2_anchor_mmseqs_esm2
+retrieval,embed_mode_baseline,0.591,0.711,0.719,outputs/eval_runs/sweep_v2_baseline_embed
+ensemble_lambda,lambda_0.0_esm2_only,0.268,0.337,0.442,outputs/eval_runs/sweep_ensemble_lambda_0.0
+ensemble_lambda,lambda_0.3,0.535,0.649,0.658,outputs/eval_runs/sweep_ensemble_lambda_0.3
+ensemble_lambda,lambda_0.5,0.582,0.699,0.702,outputs/eval_runs/sweep_ensemble_lambda_0.5
+ensemble_lambda,lambda_0.7,0.589,0.705,0.711,outputs/eval_runs/sweep_ensemble_lambda_0.7
+ensemble_lambda,lambda_1.0_mmseqs_only,0.593,0.707,0.714,outputs/eval_runs/sweep_ensemble_lambda_1.0
+rho,rho_0.0_struct_only,0.105,0.086,0.148,outputs/eval_runs/sweep_rho_retrieval_0.0
+rho,rho_0.3,0.581,0.710,0.712,outputs/eval_runs/sweep_rho_retrieval_0.3
+rho,rho_0.5,0.584,0.708,0.716,outputs/eval_runs/sweep_rho_retrieval_0.5
+rho,rho_0.7,0.584,0.707,0.716,outputs/eval_runs/sweep_rho_retrieval_0.7

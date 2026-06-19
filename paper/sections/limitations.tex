@@ -2,13 +2,12 @@
 
 UniHPG depends on the quality and coverage of the underlying protein-function knowledge graph and retrieval sources.
 Noisy protein--protein interactions, incomplete GO annotations, or biased sequence similarity retrieval may affect the quality of anchor selection and inductive prediction.
-In addition, although UniHPG supports multiple knowledge graph scoring functions, the current framework relies on relatively lightweight embedding-based scorers rather than more expressive subgraph neural reasoning models.
-This design improves efficiency, but may limit the ability to capture complex higher-order relational patterns.
+The current framework relies on lightweight embedding-based scorers rather than more expressive subgraph neural reasoning models, which may limit the ability to capture complex higher-order relational patterns.
 
-Our baseline comparisons do not include all recent methods. DeepGO-SE and NetGO could not be reproduced due to incompatible software dependencies (Python 2.7 / TensorFlow 1.x), and we report their published numbers for reference.
-We note that direct comparison with published results is approximate due to differences in GO releases, annotation propagation strategies, and evaluation subsets.
-The most rigorous comparison is against our reproduced baselines on identical data splits and evaluation protocols.
+Our baseline comparisons do not include all recent methods. DeepGOZero~\citep{kulman2023deepgozero}, STAR-GO~\citep{akca2026stargo}, and MZSGO~\citep{cui2026mzsgo} could not be reproduced on our exact data split due to incompatible software dependencies and data format requirements; we report their published numbers for reference.
+DeepGO-SE~\citep{kulman2024deepgose} was reproduced on our inductive test set using the authors' released code and model weights, providing a direct comparison under identical evaluation conditions.
+The most rigorous comparison is against our reproduced baselines (ESM2+MLP, MMseqs transfer, DeepGO-SE) on identical data splits and evaluation protocols.
 
-Another limitation is that the inductive inference module is currently based on retrieved anchors from the training graph.
-When an unseen protein has weak sequence similarity, poor language-model similarity, or limited biological evidence, the retrieved anchors may be unreliable.
-Finally, the GO hierarchy is incorporated through pairwise consistency constraints and optional post-processing, which may not fully capture the richer logical structure of the ontology.
+Rare GO terms (1--5 training annotations) remain challenging, with Fmax of 0.14--0.22 compared to 0.25--0.47 for frequent terms (Table~\ref{tab:per_term}).
+The dataset has very few truly zero-shot GO terms, limiting our ability to evaluate performance on unseen functions.
+Future work should incorporate temporal evaluation splits and cross-organism benchmarks to better assess generalization.

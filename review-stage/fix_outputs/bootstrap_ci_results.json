@@ -1,0 +1,113 @@
+{
+  "biological_process": {
+    "point": {
+      "fmax_micro": 0.0,
+      "fmax_macro": 0.0,
+      "auprc": 0.0,
+      "smin": Infinity,
+      "threshold": 0.0
+    },
+    "bootstrap_ci": {
+      "fmax_micro": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "std": 0.0
+      },
+      "fmax_macro": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "std": 0.0
+      },
+      "auprc": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "std": 0.0
+      },
+      "smin": {
+        "mean": Infinity,
+        "ci_low": NaN,
+        "ci_high": NaN,
+        "std": NaN
+      }
+    },
+    "n_proteins": 1800,
+    "n_go_terms": 21312
+  },
+  "molecular_function": {
+    "point": {
+      "fmax_micro": 0.0,
+      "fmax_macro": 0.0,
+      "auprc": 0.0,
+      "smin": Infinity,
+      "threshold": 0.0
+    },
+    "bootstrap_ci": {
+      "fmax_micro": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "std": 0.0
+      },
+      "fmax_macro": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "std": 0.0
+      },
+      "auprc": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "std": 0.0
+      },
+      "smin": {
+        "mean": Infinity,
+        "ci_low": NaN,
+        "ci_high": NaN,
+        "std": NaN
+      }
+    },
+    "n_proteins": 1275,
+    "n_go_terms": 7038
+  },
+  "cellular_component": {
+    "point": {
+      "fmax_micro": 0.0,
+      "fmax_macro": 0.0,
+      "auprc": 0.0,
+      "smin": Infinity,
+      "threshold": 0.0
+    },
+    "bootstrap_ci": {
+      "fmax_micro": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "std": 0.0
+      },
+      "fmax_macro": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "std": 0.0
+      },
+      "auprc": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "std": 0.0
+      },
+      "smin": {
+        "mean": Infinity,
+        "ci_low": NaN,
+        "ci_high": NaN,
+        "std": NaN
+      }
+    },
+    "n_proteins": 1479,
+    "n_go_terms": 2903
+  }
+}

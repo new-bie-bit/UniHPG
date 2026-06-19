@@ -1,0 +1,86 @@
+{
+  "BP": {
+    "n_proteins": 1800,
+    "n_go_terms": 21312,
+    "terms_with_labels": 5303,
+    "mean_labels_per_protein": 35.38222122192383,
+    "strata": {
+      "rare_1_5": {
+        "n_terms": 3830,
+        "n_proteins": 1159,
+        "fmax": 0.27478076003188945
+      },
+      "low_6_20": {
+        "n_terms": 957,
+        "n_proteins": 1499,
+        "fmax": 0.33174413984902656
+      },
+      "medium_21_100": {
+        "n_terms": 407,
+        "n_proteins": 1694,
+        "fmax": 0.426933514246947
+      },
+      "frequent_100": {
+        "n_terms": 109,
+        "n_proteins": 1800,
+        "fmax": 0.6124293384841666
+      }
+    }
+  },
+  "MF": {
+    "n_proteins": 1275,
+    "n_go_terms": 7038,
+    "terms_with_labels": 1285,
+    "mean_labels_per_protein": 9.969411849975586,
+    "strata": {
+      "rare_1_5": {
+        "n_terms": 994,
+        "n_proteins": 769,
+        "fmax": 0.3626141953619115
+      },
+      "low_6_20": {
+        "n_terms": 181,
+        "n_proteins": 805,
+        "fmax": 0.47501469723691947
+      },
+      "medium_21_100": {
+        "n_terms": 95,
+        "n_proteins": 1082,
+        "fmax": 0.5620110298832884
+      },
+      "frequent_100": {
+        "n_terms": 15,
+        "n_proteins": 1275,
+        "fmax": 0.7851153039832286
+      }
+    }
+  },
+  "CC": {
+    "n_proteins": 1479,
+    "n_go_terms": 2903,
+    "terms_with_labels": 747,
+    "mean_labels_per_protein": 13.225152015686035,
+    "strata": {
+      "rare_1_5": {
+        "n_terms": 500,
+        "n_proteins": 406,
+        "fmax": 0.3925883034163289
+      },
+      "low_6_20": {
+        "n_terms": 129,
+        "n_proteins": 567,
+        "fmax": 0.4205798285014292
+      },
+      "medium_21_100": {
+        "n_terms": 89,
+        "n_proteins": 810,
+        "fmax": 0.41722745625841184
+      },
+      "frequent_100": {
+        "n_terms": 29,
+        "n_proteins": 1479,
+        "fmax": 0.7676246243932506
+      }
+    }
+  }
+}
